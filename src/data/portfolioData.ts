@@ -1,0 +1,207 @@
+import { SITE_CONFIG } from '../config/siteConfig';
+
+export type ThemeId = 'sunset' | 'emerald' | 'light';
+
+export interface ThemeConfig {
+  id: ThemeId;
+  label: string;
+  shortLabel: string;
+  description: string;
+  previewGradient: string;
+  accentHex: string;
+  trailPrimary: string;
+  trailSecondary: string;
+  trailGlow: string;
+}
+
+export const THEMES: ThemeConfig[] = [
+  {
+    id: 'sunset',
+    label: 'Sunset',
+    shortLabel: 'Sunset',
+    description: 'Luminous twilight with sunset orange, violet & sky orbs',
+    previewGradient: 'linear-gradient(135deg, #FF7E5F 0%, #A855F7 52%, #38BDF8 100%)',
+    accentHex: '#FF9A76',
+    trailPrimary: '#FF7E5F',
+    trailSecondary: '#A855F7',
+    trailGlow: 'rgba(255, 126, 95, 0.42)',
+  },
+  {
+    id: 'emerald',
+    label: 'Emerald',
+    shortLabel: 'Emerald',
+    description: 'Radiant emerald lagoon, aqua teal & sky glass glow',
+    previewGradient: 'linear-gradient(135deg, #34D399 0%, #2DD4BF 50%, #38BDF8 100%)',
+    accentHex: '#5EEAD4',
+    trailPrimary: '#34D399',
+    trailSecondary: '#38BDF8',
+    trailGlow: 'rgba(52, 211, 153, 0.42)',
+  },
+  {
+    id: 'light',
+    label: 'Light Frosted',
+    shortLabel: 'Light',
+    description: 'Bright airy pastel atmosphere with frosted white glass',
+    previewGradient: 'linear-gradient(135deg, #FDE68A 0%, #F9A8D4 50%, #7DD3FC 100%)',
+    accentHex: '#7C3AED',
+    trailPrimary: '#8B5CF6',
+    trailSecondary: '#F97316',
+    trailGlow: 'rgba(139, 92, 246, 0.32)',
+  },
+];
+
+export type ProjectId =
+  | 'mr-manager'
+  | 'light-assistent'
+  | 'lumivox'
+  | 'lightos-portfolio';
+
+export interface ProjectMeta {
+  id: ProjectId;
+  name: string;
+  year: string;
+  tech: string[];
+  demoUrl: string;
+  githubUrl: string;
+  previewVariant: ProjectId;
+  bentoClass: string;
+}
+
+export const PROJECTS: ProjectMeta[] = [
+  {
+    id: 'mr-manager',
+    name: 'Mr.Manager',
+    year: '2025',
+    tech: ['Python', 'FastAPI', 'OpenAI / Claude', 'PostgreSQL', 'Redis', 'Telegram API'],
+    demoUrl: 'https://t.me/CAA_Light',
+    githubUrl: `${SITE_CONFIG.socials.github}/mr-manager`,
+    previewVariant: 'mr-manager',
+    bentoClass: 'lg:col-span-7',
+  },
+  {
+    id: 'light-assistent',
+    name: 'Light-Assistent',
+    year: '2025',
+    tech: ['Python', 'Serverless', 'Multi-LLM Router', 'Upstash Redis', 'Webhooks'],
+    demoUrl: 'https://t.me/CAA_Light',
+    githubUrl: `${SITE_CONFIG.socials.github}/light-assistent`,
+    previewVariant: 'light-assistent',
+    bentoClass: 'lg:col-span-5',
+  },
+  {
+    id: 'lumivox',
+    name: 'Lumivox',
+    year: '2026',
+    tech: ['Python', 'TypeScript', 'Two-Stage LLM', 'Vector Memory', 'Neural TTS', 'Vision AI'],
+    demoUrl: 'https://t.me/CAA_Light',
+    githubUrl: `${SITE_CONFIG.socials.github}/lumivox`,
+    previewVariant: 'lumivox',
+    bentoClass: 'lg:col-span-5',
+  },
+  {
+    id: 'lightos-portfolio',
+    name: 'LightOS Portfolio',
+    year: '2026',
+    tech: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'i18n'],
+    demoUrl: '#home',
+    githubUrl: 'https://github.com/CAA-Family/moein-light-Portfolio',
+    previewVariant: 'lightos-portfolio',
+    bentoClass: 'lg:col-span-7',
+  },
+];
+
+export interface SkillItem {
+  name: string;
+  brandColor: string;
+}
+
+export interface SkillCategoryMeta {
+  key: 'ai' | 'backend' | 'frontend' | 'infra';
+  tag: string;
+  skills: SkillItem[];
+}
+
+export const SKILL_CATEGORIES: SkillCategoryMeta[] = [
+  {
+    key: 'ai',
+    tag: '01 // INTELLIGENCE',
+    skills: [
+      { name: 'OpenAI API', brandColor: '#10A37F' },
+      { name: 'Anthropic Claude', brandColor: '#D97757' },
+      { name: 'Google Gemini', brandColor: '#4285F4' },
+      { name: 'LangGraph & Agents', brandColor: '#38BDF8' },
+      { name: 'RAG & Vector DBs', brandColor: '#A855F7' },
+      { name: 'Neural TTS / STT', brandColor: '#F472B6' },
+      { name: 'Prompt Engineering', brandColor: '#F59E0B' },
+      { name: 'Workflow Automation', brandColor: '#FB923C' },
+    ],
+  },
+  {
+    key: 'backend',
+    tag: '02 // SYSTEMS',
+    skills: [
+      { name: 'Python', brandColor: '#3776AB' },
+      { name: 'FastAPI', brandColor: '#009688' },
+      { name: 'Node.js', brandColor: '#5FA04E' },
+      { name: 'Serverless Functions', brandColor: '#FD5750' },
+      { name: 'PostgreSQL', brandColor: '#4169E1' },
+      { name: 'Redis / Upstash', brandColor: '#DC382D' },
+      { name: 'Telegram Bot API', brandColor: '#26A5E4' },
+      { name: 'REST & Webhooks', brandColor: '#6366F1' },
+    ],
+  },
+  {
+    key: 'frontend',
+    tag: '03 // INTERFACES',
+    skills: [
+      { name: 'React', brandColor: '#61DAFB' },
+      { name: 'TypeScript', brandColor: '#3178C6' },
+      { name: 'Tailwind CSS', brandColor: '#06B6D4' },
+      { name: 'Framer Motion', brandColor: '#E11D48' },
+      { name: 'Next.js', brandColor: '#E2E8F0' },
+      { name: 'Vite', brandColor: '#BD34FE' },
+    ],
+  },
+  {
+    key: 'infra',
+    tag: '04 // DEPLOYMENT',
+    skills: [
+      { name: 'Docker', brandColor: '#2496ED' },
+      { name: 'Vercel', brandColor: '#F8FAFC' },
+      { name: 'Cloudflare Workers', brandColor: '#F38020' },
+      { name: 'Git & GitHub Actions', brandColor: '#F05032' },
+      { name: 'Linux & Nginx', brandColor: '#FCC624' },
+      { name: 'Stripe Billing', brandColor: '#635BFF' },
+    ],
+  },
+];
+
+export const PROFILE = SITE_CONFIG;
+
+export const RESUME_TEXT = `MOEIN LIGHT — AI AUTOMATION DEVELOPER & SYSTEMS ARCHITECT
+Email: ${SITE_CONFIG.email}
+Telegram: ${SITE_CONFIG.socials.telegram}
+X: ${SITE_CONFIG.socials.x}
+GitHub: ${SITE_CONFIG.socials.github}
+Location: ${SITE_CONFIG.location}
+
+SUMMARY
+AI Automation Developer specializing in fast, clean, production-grade AI systems: multi-LLM pipelines, autonomous content engines, serverless Python agents, multimodal voice & memory architectures, and atmospheric frosted-glass web interfaces.
+
+FEATURED PROJECTS
+1. Mr.Manager — AI Content Automation & Publishing Pipeline
+   - Automated source scraping, semantic deduplication, brand-tuned LLM rewriting, admin approval queue, content calendar, and post-publish analytics.
+   - Stack: Python, FastAPI, OpenAI/Claude, PostgreSQL, Redis, Telegram API.
+
+2. Light-Assistent — Serverless Multi-LLM Community Agent
+   - Multi-provider AI fallback routing, sliding-window chat memory, automated moderation, translation, and thread summarization running on Serverless Python.
+   - Stack: Python, Serverless, Multi-LLM Router, Upstash Redis, Webhooks.
+
+3. Lumivox — Multimodal AI Agent with Memory & Voice
+   - Two-stage LLM pipeline, persistent vector long-term memory, neural TTS voice responses, vision understanding, and metered subscription tiers.
+   - Stack: Python, TypeScript, Two-Stage LLM, Vector Memory, Neural TTS, Vision AI.
+
+4. LightOS Portfolio — Interactive Atmospheric Glass OS
+   - Lightweight web OS portfolio with velocity-based elastic difference cursor physics, parallax mesh gradients, 3 live themes, interactive terminal, draggable OS windows, and a 12-language i18n engine with RTL support.
+   - Stack: React, TypeScript, Tailwind CSS, Framer Motion, i18n.
+`;
