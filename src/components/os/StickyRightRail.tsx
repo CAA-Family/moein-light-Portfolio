@@ -11,6 +11,7 @@ export function StickyRightRail() {
   const { theme, setTheme, cycleTheme, themeConfig } = useTheme();
   const { t } = useLanguage();
   const [activeSection, setActiveSection] = useState('home');
+  const [avatarFailed, setAvatarFailed] = useState(false);
 
   const navItems = [
     { id: 'home', label: t.nav.home, icon: Home },
@@ -75,22 +76,37 @@ export function StickyRightRail() {
                 className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full backdrop-blur-xl"
                 style={{ background: 'var(--bg-gradient)' }}
               >
-                <div
-                  className="absolute inset-0 opacity-45"
-                  style={{
-                    background:
-                      'radial-gradient(circle at 30% 25%, rgba(255,255,255,0.55), transparent 60%)',
-                  }}
-                />
-                <span className="relative z-10 font-sans text-lg font-extrabold tracking-tight text-white drop-shadow">
-                  ML
-                </span>
+                {!avatarFailed ? (
+                  <img
+                    src={`${import.meta.env.BASE_URL}avatar.jpg`}
+                    alt={PROFILE.brand}
+                    onError={() => setAvatarFailed(true)}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <>
+                    <div
+                      className="absolute inset-0 opacity-45"
+                      style={{
+                        background:
+                          'radial-gradient(circle at 30% 25%, rgba(255,255,255,0.55), transparent 60%)',
+                      }}
+                    />
+                    <span
+                      className="relative z-10 font-sans text-lg font-extrabold tracking-tight drop-shadow"
+                      style={{ color: 'var(--text-primary)' }}
+                    >
+                      ML
+                    </span>
+                  </>
+                )}
               </div>
             </div>
 
             <span
               title={t.hero.availability}
-              className="absolute bottom-0.5 end-0.5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-[#1E1B3A] bg-emerald-400 shadow-[0_0_10px_#34d399]"
+              className="absolute bottom-0.5 end-0.5 flex h-4 w-4 items-center justify-center rounded-full border-2 bg-emerald-400 shadow-[0_0_10px_#34d399]"
+              style={{ borderColor: 'var(--bg-base)' }}
             >
               <Sparkles className="h-2 w-2 text-[#064E3B]" />
             </span>

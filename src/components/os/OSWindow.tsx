@@ -47,7 +47,7 @@ export function OSWindow({
         marginLeft: typeof window !== 'undefined' && window.innerWidth >= 640 ? win.offsetX : 0,
         marginTop: typeof window !== 'undefined' && window.innerWidth >= 640 ? win.offsetY : 0,
       }}
-      className={`pointer-events-auto fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col overflow-hidden glass-window-surface shadow-2xl transition-[width,max-height] duration-300 ${
+      className={`pointer-events-auto fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col overflow-hidden glass-window-surface transition-[width,max-height] duration-300 ${
         expanded
           ? 'w-[min(860px,calc(100vw-24px))] max-h-[82vh]'
           : `${defaultWidthClass} max-h-[76vh]`
@@ -64,7 +64,7 @@ export function OSWindow({
         className="flex select-none items-center justify-between border-b px-4 py-3 cursor-grab active:cursor-grabbing"
         style={{
           borderColor: 'var(--glass-border)',
-          background: 'var(--glass-bg-subtle)',
+          background: 'var(--glass-window-header-bg)',
         }}
       >
         <div

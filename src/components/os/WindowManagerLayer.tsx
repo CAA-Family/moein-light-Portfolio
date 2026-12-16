@@ -25,7 +25,8 @@ function WindowFallback() {
 }
 
 export function WindowManagerLayer() {
-  const { windows, closeWindow, minimizeWindow, focusWindow } = useWindowManager();
+  const { windows, closeWindow, minimizeWindow, focusWindow, setWindowTab } =
+    useWindowManager();
   const { t } = useLanguage();
   const constraintsRef = useRef<HTMLDivElement>(null);
 
@@ -44,7 +45,11 @@ export function WindowManagerLayer() {
           } else if (win.kind === 'project' && win.projectId) {
             const proj = PROJECTS.find((p) => p.id === win.projectId);
             if (proj) {
-              displayTitle = `${proj.name} — ${t.projects.caseStudySuffix}`;
+              const suffix =
+                win.activeTab === 'source'
+                  ? t.projects.sourceTabLabel
+                  : t.projects.caseStudySuffix;
+              displayTitle = `${proj.name} — ${suffix}`;
             }
           }
 
@@ -69,7 +74,11 @@ export function WindowManagerLayer() {
                 {win.kind === 'terminal' && <TerminalApp />}
                 {win.kind === 'contact' && <QuickContactApp />}
                 {win.kind === 'project' && win.projectId && (
-                  <ProjectDetailApp projectId={win.projectId as ProjectId} />
+                  <ProjectDetailApp
+                    projectId={win.projectId as ProjectId}
+                    activeTab={win.activeTab ?? 'overview'}
+                    onTabChange={(tab) => setWindowTab(win.id, tab)}
+                  />
                 )}
               </Suspense>
             </OSWindow>

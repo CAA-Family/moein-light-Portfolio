@@ -43,9 +43,15 @@
 
   --glass-window-bg: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.17) 0%,
-    rgba(42, 34, 78, 0.58) 100%
+    rgba(56, 45, 102, 0.50) 0%,
+    rgba(28, 22, 60, 0.64) 100%
   );
+  --glass-window-header-bg: rgba(255, 255, 255, 0.08);
+  --glass-window-border: rgba(255, 255, 255, 0.30);
+  --glass-window-highlight: rgba(255, 255, 255, 0.38);
+  --glass-window-shadow:
+    0 32px 84px -16px rgba(10, 6, 34, 0.62),
+    0 14px 36px -10px rgba(15, 10, 42, 0.42);
   --glass-popover-bg: linear-gradient(
     155deg,
     rgba(46, 38, 86, 0.92) 0%,
@@ -96,9 +102,15 @@
 
   --glass-window-bg: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.17) 0%,
-    rgba(16, 56, 66, 0.58) 100%
+    rgba(24, 78, 90, 0.48) 0%,
+    rgba(12, 46, 56, 0.64) 100%
   );
+  --glass-window-header-bg: rgba(255, 255, 255, 0.08);
+  --glass-window-border: rgba(209, 250, 229, 0.30);
+  --glass-window-highlight: rgba(236, 253, 245, 0.36);
+  --glass-window-shadow:
+    0 32px 84px -16px rgba(4, 24, 30, 0.62),
+    0 14px 36px -10px rgba(6, 36, 44, 0.42);
   --glass-popover-bg: linear-gradient(
     155deg,
     rgba(20, 68, 78, 0.92) 0%,
@@ -149,9 +161,16 @@
 
   --glass-window-bg: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.76) 0%,
-    rgba(248, 250, 255, 0.64) 100%
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(244, 247, 255, 0.56) 100%
   );
+  --glass-window-header-bg: rgba(255, 255, 255, 0.32);
+  --glass-window-border: rgba(255, 255, 255, 0.82);
+  --glass-window-highlight: rgba(255, 255, 255, 0.96);
+  --glass-window-shadow:
+    0 32px 80px -16px rgba(30, 41, 59, 0.20),
+    0 14px 34px -10px rgba(79, 70, 229, 0.14),
+    0 0 0 1px rgba(15, 23, 42, 0.08);
   --glass-popover-bg: linear-gradient(
     155deg,
     rgba(255, 255, 255, 0.94) 0%,
@@ -201,8 +220,8 @@
 /* Unified True Frosted Glass Surface */
 .glass-panel {
   background: var(--glass-bg);
-  backdrop-filter: blur(36px) saturate(160%);
   -webkit-backdrop-filter: blur(36px) saturate(160%);
+  backdrop-filter: blur(36px) saturate(160%);
   border: 1px solid var(--glass-border);
   border-radius: 22px;
   box-shadow:
@@ -217,20 +236,29 @@
 
 .glass-window-surface {
   background: var(--glass-window-bg);
-  backdrop-filter: blur(40px) saturate(175%);
-  -webkit-backdrop-filter: blur(40px) saturate(175%);
-  border: 1px solid var(--glass-border-strong);
+  -webkit-backdrop-filter: blur(44px) saturate(185%);
+  backdrop-filter: blur(44px) saturate(185%);
+  border: 1px solid var(--glass-window-border);
   border-radius: 22px;
   box-shadow:
-    inset 0 1px 0 0 var(--glass-inner-highlight),
-    0 32px 75px -16px rgba(15, 10, 42, 0.45),
-    0 12px 30px -10px rgba(15, 10, 42, 0.25);
+    inset 0 1px 0 0 var(--glass-window-highlight),
+    var(--glass-window-shadow);
+}
+
+[data-theme="light"] .glass-window-surface {
+  --glass-bg: rgba(255, 255, 255, 0.52);
+  --glass-bg-hover: rgba(255, 255, 255, 0.72);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.36);
+  --glass-border: rgba(15, 23, 42, 0.10);
+  --glass-border-strong: rgba(15, 23, 42, 0.16);
+  --input-bg: rgba(255, 255, 255, 0.62);
+  --terminal-bg: rgba(255, 255, 255, 0.45);
 }
 
 .glass-popover-surface {
   background: var(--glass-popover-bg);
-  backdrop-filter: blur(32px) saturate(180%);
   -webkit-backdrop-filter: blur(32px) saturate(180%);
+  backdrop-filter: blur(32px) saturate(180%);
   border: 1px solid var(--glass-border-strong);
   border-radius: 20px;
   box-shadow:
@@ -240,8 +268,8 @@
 
 .glass-dock-surface {
   background: var(--glass-bg-hover);
-  backdrop-filter: blur(40px) saturate(185%);
   -webkit-backdrop-filter: blur(40px) saturate(185%);
+  backdrop-filter: blur(40px) saturate(185%);
   border: 1px solid var(--glass-border-strong);
   border-radius: 26px;
   box-shadow:

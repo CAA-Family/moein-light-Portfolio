@@ -56,13 +56,21 @@ export type ProjectId =
   | 'lumivox'
   | 'lightos-portfolio';
 
+export interface SourceTreeEntry {
+  path: string;
+  note: string;
+}
+
 export interface ProjectMeta {
   id: ProjectId;
   name: string;
   year: string;
   tech: string[];
   demoUrl: string;
-  githubUrl: string;
+  isOpenSource: boolean;
+  githubUrl?: string;
+  sourceRoot?: string;
+  sourceStructure?: SourceTreeEntry[];
   previewVariant: ProjectId;
   bentoClass: string;
 }
@@ -74,7 +82,19 @@ export const PROJECTS: ProjectMeta[] = [
     year: '2025',
     tech: ['Python', 'FastAPI', 'OpenAI / Claude', 'PostgreSQL', 'Redis', 'Telegram API'],
     demoUrl: 'https://t.me/CAA_Light',
-    githubUrl: `${SITE_CONFIG.socials.github}/mr-manager`,
+    isOpenSource: false,
+    sourceRoot: 'mr-manager/',
+    sourceStructure: [
+      { path: 'bot.py', note: 'Bot entry point & command routing' },
+      { path: 'content_generator.py', note: 'Brand-tuned LLM rewriting pipeline' },
+      { path: 'content_dedup.py', note: 'Semantic deduplication & source guard' },
+      { path: 'post_queue.py', note: 'Admin approval queue & revision flow' },
+      { path: 'content_calendar.py', note: 'Scheduled publishing & recurring jobs' },
+      { path: 'analytics_manager.py', note: 'Post-publish reach & usage analytics' },
+      { path: 'database.py', note: 'Persistent state & content registry' },
+      { path: 'serverless/', note: 'Edge/cloud companion handlers' },
+      { path: 'tests/', note: 'Automated pipeline & editorial test suite' },
+    ],
     previewVariant: 'mr-manager',
     bentoClass: 'lg:col-span-7',
   },
@@ -84,7 +104,17 @@ export const PROJECTS: ProjectMeta[] = [
     year: '2025',
     tech: ['Python', 'Serverless', 'Multi-LLM Router', 'Upstash Redis', 'Webhooks'],
     demoUrl: 'https://t.me/CAA_Light',
-    githubUrl: `${SITE_CONFIG.socials.github}/light-assistent`,
+    isOpenSource: false,
+    sourceRoot: 'light-assistent/',
+    sourceStructure: [
+      { path: 'worker/src/router.js', note: 'Webhook ingress & request dispatch' },
+      { path: 'worker/src/ai.js', note: 'Multi-LLM provider failover router' },
+      { path: 'worker/src/agent.js', note: 'Community assistant & moderation flow' },
+      { path: 'worker/src/kv.js', note: 'Sliding-window memory & rate limits' },
+      { path: 'worker/src/scheduled.js', note: 'Periodic digests & scheduled tasks' },
+      { path: 'cloud-functions/', note: 'Serverless endpoints, handlers & jobs' },
+      { path: 'core/', note: 'Python bot runtime & localization strings' },
+    ],
     previewVariant: 'light-assistent',
     bentoClass: 'lg:col-span-5',
   },
@@ -94,7 +124,19 @@ export const PROJECTS: ProjectMeta[] = [
     year: '2026',
     tech: ['Python', 'TypeScript', 'Two-Stage LLM', 'Vector Memory', 'Neural TTS', 'Vision AI'],
     demoUrl: 'https://t.me/CAA_Light',
-    githubUrl: `${SITE_CONFIG.socials.github}/lumivox`,
+    isOpenSource: false,
+    sourceRoot: 'lumivox/',
+    sourceStructure: [
+      { path: 'main.py', note: 'Application bootstrap & lifecycle' },
+      { path: 'ai/', note: 'Two-stage LLM, vector memory, vision & TTS' },
+      { path: 'bot/', note: 'Interaction handlers, rate limits & tiers' },
+      { path: 'characters/', note: 'Persona registry, lore & language rules' },
+      { path: 'background/', note: 'Autonomous routines & async life loops' },
+      { path: 'channels/', note: 'Multi-channel transport & auth adapters' },
+      { path: 'state/', note: 'Persistent database models & evolution' },
+      { path: 'i18n/', note: 'Multilingual strings & response styles' },
+      { path: 'tests/', note: 'Companion core, media & regression suite' },
+    ],
     previewVariant: 'lumivox',
     bentoClass: 'lg:col-span-5',
   },
@@ -104,6 +146,7 @@ export const PROJECTS: ProjectMeta[] = [
     year: '2026',
     tech: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'i18n'],
     demoUrl: '#home',
+    isOpenSource: true,
     githubUrl: 'https://github.com/CAA-Family/moein-light-Portfolio',
     previewVariant: 'lightos-portfolio',
     bentoClass: 'lg:col-span-7',

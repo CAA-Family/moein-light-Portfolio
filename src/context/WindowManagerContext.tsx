@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useRef, useState } from 'react';
 
 export type WindowKind = 'terminal' | 'contact' | 'project';
+export type ProjectWindowTab = 'overview' | 'source';
 
 export interface OSWindowState {
   id: string;
@@ -8,6 +9,7 @@ export interface OSWindowState {
   title: string;
   subtitle?: string;
   projectId?: string;
+  activeTab?: ProjectWindowTab;
   isMinimized: boolean;
   zIndex: number;
   offsetX: number;
@@ -18,7 +20,12 @@ interface WindowManagerContextValue {
   windows: OSWindowState[];
   openTerminal: () => void;
   openContact: () => void;
-  openProjectWindow: (projectId: string, projectName: string) => void;
+  openProjectWindow: (
+    projectId: string,
+    projectName: string,
+    initialTab?: ProjectWindowTab
+  ) => void;
+  setWindowTab: (id: string, tab: ProjectWindowTab) => void;
   toggleAppWindow: (kind: 'terminal' | 'contact') => void;
   closeWindow: (id: string) => void;
   minimizeWindow: (id: string) => void;
@@ -55,7 +62,15 @@ export function WindowManagerProvider({ children }: { children: React.ReactNode 
         const existing = prev.find((w) => w.id === spec.id);
         if (existing) {
           return prev.map((w) =>
-            w.id === spec.id ? { ...w, isMinimized: false, zIndex: z } : w
+            w.id === spec.id
+              ? {
+                  ...w,
+                  isMinimized: false,
+                  zIndex: z,
+                  activeTab: spec.activeTab ?? w.activeTab,
+                  subtitle: spec.subtitle ?? w.subtitle,
+                }
+              : w
           );
         }
         const openCount = prev.filter((w) => !w.isMinimized).length;
@@ -94,17 +109,36 @@ export function WindowManagerProvider({ children }: { children: React.ReactNode 
   }, [openOrFocus]);
 
   const openProjectWindow = useCallback(
-    (projectId: string, projectName: string) => {
+    (
+      projectId: string,
+      projectName: string,
+      initialTab: ProjectWindowTab = 'overview'
+    ) => {
       openOrFocus({
         id: `project-${projectId}`,
         kind: 'project',
         title: `${projectName} — Case Study`,
-        subtitle: 'architecture.md',
+        subtitle: initialTab === 'source' ? 'source.info' : 'architecture.md',
         projectId,
+        activeTab: initialTab,
       });
     },
     [openOrFocus]
   );
+
+  const setWindowTab = useCallback((id: string, tab: ProjectWindowTab) => {
+    setWindows((prev) =>
+      prev.map((w) =>
+        w.id === id
+          ? {
+              ...w,
+              activeTab: tab,
+              subtitle: tab === 'source' ? 'source.info' : 'architecture.md',
+            }
+          : w
+      )
+    );
+  }, []);
 
   const toggleAppWindow = useCallback(
     (kind: 'terminal' | 'contact') => {
@@ -189,6 +223,7 @@ export function WindowManagerProvider({ children }: { children: React.ReactNode 
         openTerminal,
         openContact,
         openProjectWindow,
+        setWindowTab,
         toggleAppWindow,
         closeWindow,
         minimizeWindow,

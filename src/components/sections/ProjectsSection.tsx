@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Layers } from 'lucide-react';
+import { ArrowUpRight, Layers, Lock } from 'lucide-react';
 import { PROJECTS } from '../../data/portfolioData';
 import { useLanguage } from '../../context/LanguageContext';
 import { useWindowManager } from '../../context/WindowManagerContext';
@@ -143,25 +143,41 @@ export function ProjectsSection() {
                           <span>{t.projects.demoBtn}</span>
                           <ArrowUpRight className="h-3.5 w-3.5" />
                         </a>
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition-transform hover:-translate-y-0.5"
-                          style={{
-                            background: 'var(--glass-bg-subtle)',
-                            borderColor: 'var(--glass-border)',
-                            color: 'var(--text-primary)',
-                          }}
-                        >
-                          <GitHubIcon className="h-3.5 w-3.5" />
-                          <span>{t.projects.githubBtn}</span>
-                        </a>
+                        {project.isOpenSource && project.githubUrl ? (
+                          <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition-transform hover:-translate-y-0.5"
+                            style={{
+                              background: 'var(--glass-bg-subtle)',
+                              borderColor: 'var(--glass-border)',
+                              color: 'var(--text-primary)',
+                            }}
+                          >
+                            <GitHubIcon className="h-3.5 w-3.5" />
+                            <span>{t.projects.githubBtn}</span>
+                          </a>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => openProjectWindow(project.id, project.name, 'source')}
+                            className="inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition-transform hover:-translate-y-0.5"
+                            style={{
+                              background: 'var(--glass-bg-subtle)',
+                              borderColor: 'var(--glass-border)',
+                              color: 'var(--text-primary)',
+                            }}
+                          >
+                            <Lock className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
+                            <span>{t.projects.sourceBtn}</span>
+                          </button>
+                        )}
                       </div>
 
                       <button
                         type="button"
-                        onClick={() => openProjectWindow(project.id, project.name)}
+                        onClick={() => openProjectWindow(project.id, project.name, 'overview')}
                         className="inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 font-mono text-xs font-semibold shadow-md transition-all hover:-translate-y-0.5 hover:shadow-lg"
                         style={{
                           background: 'rgba(var(--accent-rgb), 0.24)',
