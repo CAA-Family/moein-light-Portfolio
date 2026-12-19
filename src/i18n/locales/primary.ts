@@ -23,7 +23,7 @@ export const PRIMARY_LOCALES: Record<'ar' | 'de' | 'fr' | 'es', Translations> = 
     },
     dock: {
       projectsLabel: 'المشاريع',
-      projectsSub: '4 أنظمة مميزة',
+      projectsSub: '5 أنظمة مميزة',
       terminalLabel: 'الطرفية',
       terminalSub: 'صدفة تفاعلية عائمة',
       skillsLabel: 'المهارات والتقنيات',
@@ -73,12 +73,13 @@ export const PRIMARY_LOCALES: Record<'ar' | 'de' | 'fr' | 'es', Translations> = 
         'التركيز: أنظمة ذكاء اصطناعي سريعة ونظيفة، أتمتة متعددة النماذج، وكلاء بلا خادم، وتطبيقات صوت وذاكرة.',
       projectsHeader: 'الأنظمة المميزة:',
       projectsTip:
-        'نصيحة: اكتب "open mr-manager" أو "open light-assistent" أو "open lumivox" أو "open lightos-portfolio".',
+        'نصيحة: اكتب "open mr-manager" أو "open light-assistent" أو "open lumivox" أو "open caa-downloader" أو "open lightos-portfolio".',
       contactTip: 'نصيحة: اكتب "open contact" لفتح نافذة التواصل السريع والسيرة الذاتية.',
       themeCurrent: 'المظهر الحالي',
       themeSwitched: 'تم تبديل المظهر إلى',
       themeUnknown: 'مظهر غير معروف. جرب: sunset أو emerald أو light.',
-      openUsage: 'الاستخدام: open <mr-manager | light-assistent | lumivox | lightos-portfolio | contact>',
+      openUsage:
+        'الاستخدام: open <mr-manager | light-assistent | lumivox | caa-downloader | lightos-portfolio | contact>',
       openContactOk: 'تم فتح نافذة التواصل السريع والسيرة الذاتية.',
       openProjectOk: 'تم فتح دراسة الحالة للمشروع:',
       openNotFound: 'لم يتم العثور على مشروع أو تطبيق مطابق.',
@@ -233,6 +234,46 @@ export const PRIMARY_LOCALES: Record<'ar' | 'de' | 'fr' | 'es', Translations> = 
             'دعم أصيل للصوت والرؤية البصرية وباقات الاشتراك',
           ],
         },
+        'caa-downloader': {
+          tagline: 'مدير تنزيل متعدد الاتصالات ومحرك وسائط عابر للمنصات',
+          summary:
+            'مدير تنزيل مكتبي سريع مبني بـ Python وPySide6 لأنظمة Windows وLinux وmacOS—يضم تسريع HTTP/2 متعدد الاتصالات، محرك مظاهر 5×17 (85 تركيبة حية مع RTL)، دعم +1200 موقع وسائط، فحص التجزئة وفك الضغط، وإضافة متصفح متكاملة.',
+          category: 'سطح المكتب والشبكات',
+          status: 'v2.3 · إصدار',
+          problem:
+            'برامج التنزيل التقليدية مقيدة بنظام Windows وواجهات قديمة، وتتعثر مع HTTP/2 ومنصات البث الحديثة، وتحفظ بيانات الوكيل والجلسات كنص صريح دون لوحة تحكم حية بالمتصفح.',
+          solution:
+            'تطوير محرك تنزيل عابر للمنصات بـ Python وQt6 مع تعدد اتصالات HTTP/2، وتحميل كسول لـ 5 واجهات × 17 مظهراً (~22ms بدء بارد و67% عناصر أقل)، ودعم +1200 موقع مع قص الفيديو وSponsorBlock، وتشفير الأسرار عبر النظام.',
+          architectureSummary:
+            'معمارية عمال HTTP/2 ووسائط غير متزامنة مدعومة بقاعدة SQLite WAL معزولة الخيوط، وتشفير DPAPI، وتحميل كسول لشجرة Qt6، واتصال RPC محلي موثق مع المتصفح.',
+          architectureSteps: [
+            {
+              step: '01',
+              title: 'محرك HTTP/2 متعدد الأجزاء',
+              detail: 'تنزيل متكيف متعدد الاتصالات مع محدد اتصالات لكل مضيف، وإعادة محاولة ذكية، وحجز ذري لملفات .part، ووضع Snail Mode.',
+            },
+            {
+              step: '02',
+              title: 'محرك واجهات كسول 5×17',
+              detail: 'يبني شجرة الواجهة النشطة فقط ليقلص العناصر بنسبة 67% وزمن الاستيراد إلى ~22ms عبر 85 تركيبة مع دعم RTL.',
+            },
+            {
+              step: '03',
+              title: 'الوسائط والتجزئة والأرشيف',
+              detail: 'يدعم +1200 موقع مع قص المقاطع وSponsorBlock، والتحقق التلقائي SHA-256/512، وفك الضغط الآمن من Zip-Slip.',
+            },
+            {
+              step: '04',
+              title: 'إضافة المتصفح وتكامل النظام',
+              detail: 'إضافة لـ Chromium وFirefox مع التقاط جماعي ولوحة RPC منبثقة حية، وشريط تقدم Windows 11 وإشعارات تفاعلية.',
+            },
+          ],
+          highlights: [
+            '5 واجهات هيكلية × 17 مظهراً (85 تركيبة حية) مع تقليل العناصر 67% وبدء ~22ms',
+            'إصدارات أصلية لـ Windows وLinux وmacOS مع خزنة أسرار DPAPI وSQLite WAL',
+            'محرك HTTP/2 مجزأ، +1200 موقع وسائط، تحقق وفك ضغط تلقائي وإضافة متصفح حية',
+          ],
+        },
         'lightos-portfolio': {
           tagline: 'نظام ويب زجاجي تفاعلي ومضيء',
           summary:
@@ -295,10 +336,10 @@ export const PRIMARY_LOCALES: Record<'ar' | 'de' | 'fr' | 'es', Translations> = 
       items: [
         {
           year: '2026',
-          role: 'مهندس أنظمة ذكاء اصطناعي مستقل',
-          org: 'Lumivox ومنتجات ذكاء اصطناعي مخصصة',
+          role: 'مهندس أنظمة وذكاء اصطناعي مستقل',
+          org: 'Lumivox و CAA Downloader وأنظمة مخصصة',
           summary:
-            'بناء وكلاء ذكيين بالصوت والذاكرة، ومحركات تنسيق ثنائية المراحل، وتجارب ويب تفاعلية عالية الإتقان.',
+            'بناء وكلاء ذكيين بالصوت والذاكرة، وتطبيقات سطح مكتب وشبكات HTTP/2 عابرة للمنصات، وتجارب ويب تفاعلية عالية الإتقان.',
           tag: 'حالياً',
         },
         {
@@ -380,7 +421,7 @@ export const PRIMARY_LOCALES: Record<'ar' | 'de' | 'fr' | 'es', Translations> = 
     },
     dock: {
       projectsLabel: 'Finder · Projekte',
-      projectsSub: '4 ausgewählte Systeme',
+      projectsSub: '5 ausgewählte Systeme',
       terminalLabel: 'Terminal',
       terminalSub: 'interaktive Shell',
       skillsLabel: 'Skills & Stack',
@@ -430,12 +471,13 @@ export const PRIMARY_LOCALES: Record<'ar' | 'de' | 'fr' | 'es', Translations> = 
         'Fokus    : Schnelle, saubere KI-Systeme, Multi-LLM-Pipelines, Serverless-Agenten,\n           multimodale Sprach-/Memory-Produkte und Frosted-Glass-UIs.',
       projectsHeader: 'Ausgewählte Systeme:',
       projectsTip:
-        'Tipp: Nutze "open mr-manager", "open light-assistent", "open lumivox" oder "open lightos-portfolio".',
+        'Tipp: Nutze "open mr-manager", "open light-assistent", "open lumivox", "open caa-downloader" oder "open lightos-portfolio".',
       contactTip: 'Tipp: Nutze "open contact" für Schnellkontakt & Lebenslauf.',
       themeCurrent: 'Aktuelles Theme',
       themeSwitched: 'Theme gewechselt zu',
       themeUnknown: 'Unbekanntes Theme. Wähle: sunset, emerald oder light.',
-      openUsage: 'Nutzung: open <mr-manager | light-assistent | lumivox | lightos-portfolio | contact>',
+      openUsage:
+        'Nutzung: open <mr-manager | light-assistent | lumivox | caa-downloader | lightos-portfolio | contact>',
       openContactOk: 'Schnellkontakt- & Lebenslauf-Fenster geöffnet.',
       openProjectOk: 'Fallstudie geöffnet für',
       openNotFound: 'Kein passendes Projekt oder App gefunden.',
@@ -542,6 +584,30 @@ export const PRIMARY_LOCALES: Record<'ar' | 'de' | 'fr' | 'es', Translations> = 
             'Sprache, Bildverständnis und abgestufte Abo-Modelle',
           ],
         },
+        'caa-downloader': {
+          tagline: 'Plattformübergreifender Multi-Connection-Download- & Media-Manager',
+          summary:
+            'Schneller Python- & PySide6-Download-Manager für Windows, Linux und macOS—mit segmentierter HTTP/2-Beschleunigung, 5×17 Live-Skin-Engine (85 Kombis + RTL), +1.200 Medienseiten, Auto-Checksum/Archiv und Browser-Erweiterung.',
+          category: 'Desktop & Netzwerk',
+          status: 'v2.3 · Release',
+          problem:
+            'Klassische Download-Manager sind oft auf veraltete Windows-UIs beschränkt, scheitern an HTTP/2 und modernen Medienplattformen, speichern Zugangsdaten im Klartext und bieten keine Live-Browsersteuerung.',
+          solution:
+            'Plattformübergreifende Python- & Qt6-Engine mit adaptivem HTTP/2-Multiplexing, Lazy-Skin-Mounting (5×17 Kombis, ~22ms Kaltstart, 67% weniger Widgets), +1.200 Medienseiten inkl. Clip-Trimming & SponsorBlock, DPAPI-Verschlüsselung und RPC-Browser-Add-on.',
+          architectureSummary:
+            'Modulare asynchrone HTTP/2- und Medien-Worker mit Thread-isoliertem SQLite-WAL, OS-Secret-Verschlüsselung, Lazy-Qt6-Skins und authentifiziertem Native-Messaging-RPC.',
+          architectureSteps: [
+            { step: '01', title: 'Segmentierte HTTP/2-Engine', detail: 'Adaptive Multi-Connection-Downloads mit Host-Semaphoren, Backoff + Jitter, atomarer .part-Reservierung und Snail Mode.' },
+            { step: '02', title: 'Lazy 5×17 Skin-Engine', detail: 'Lädt nur den aktiven Qt6-Widget-Baum (67% weniger Widgets, ~22ms Import) über 85 Live-Kombinationen inkl. RTL.' },
+            { step: '03', title: 'Medien, Hash & Archive', detail: '+1.200 Seiten mit Clip-Schnitt & SponsorBlock, automatischer SHA-256/512-Prüfung und Zip-Slip-sicherem Entpacken.' },
+            { step: '04', title: 'Browser-Add-on & OS-Shell', detail: 'Chromium/Firefox-Erweiterung mit Batch-Capture & Live-Popup-Dashboard sowie Windows-11-Taskleistenfortschritt.' },
+          ],
+          highlights: [
+            '5 strukturelle Skins × 17 Themes (85 Kombis) bei 67% weniger Widgets & ~22ms Kaltstart',
+            'Native Releases für Windows, Linux & macOS mit DPAPI-Tresor & SQLite WAL',
+            'Segmentierte HTTP/2-Engine, +1.200 Medienseiten, Auto-Hash/Entpacken & Browser-Add-on',
+          ],
+        },
         'lightos-portfolio': {
           tagline: 'Interaktives atmosphärisches Glas-OS',
           summary:
@@ -587,9 +653,9 @@ export const PRIMARY_LOCALES: Record<'ar' | 'de' | 'fr' | 'es', Translations> = 
       items: [
         {
           year: '2026',
-          role: 'Unabhängiger KI-Systemarchitekt',
-          org: 'Lumivox & Maßgeschneiderte KI-Produkte',
-          summary: 'Entwicklung multimodaler Sprach- und Memory-Agenten sowie interaktiver Web-OS-Interfaces.',
+          role: 'Unabhängiger KI- & Systemarchitekt',
+          org: 'Lumivox, CAA Downloader & Maßgeschneiderte Systeme',
+          summary: 'Entwicklung multimodaler Sprach-/Memory-Agenten, plattformübergreifender HTTP/2-Desktop-Tools sowie interaktiver Web-OS-Interfaces.',
           tag: 'AKTUELL',
         },
         {
@@ -668,7 +734,7 @@ export const PRIMARY_LOCALES: Record<'ar' | 'de' | 'fr' | 'es', Translations> = 
     },
     dock: {
       projectsLabel: 'Finder · Projets',
-      projectsSub: '4 systèmes phares',
+      projectsSub: '5 systèmes phares',
       terminalLabel: 'Terminal',
       terminalSub: 'shell interactif flottant',
       skillsLabel: 'Compétences',
@@ -718,12 +784,13 @@ export const PRIMARY_LOCALES: Record<'ar' | 'de' | 'fr' | 'es', Translations> = 
         'Focus    : Systèmes IA rapides et propres, pipelines multi-LLM, agents serverless,\n           produits voix/mémoire multimodaux et interfaces verre dépoli.',
       projectsHeader: 'Systèmes phares :',
       projectsTip:
-        'Astuce : Exécutez "open mr-manager", "open light-assistent", "open lumivox" ou "open lightos-portfolio".',
+        'Astuce : Exécutez "open mr-manager", "open light-assistent", "open lumivox", "open caa-downloader" ou "open lightos-portfolio".',
       contactTip: 'Astuce : Exécutez "open contact" pour le contact rapide et le CV.',
       themeCurrent: 'Thème actuel',
       themeSwitched: 'Thème basculé vers',
       themeUnknown: 'Thème inconnu. Essayez : sunset, emerald ou light.',
-      openUsage: 'Usage : open <mr-manager | light-assistent | lumivox | lightos-portfolio | contact>',
+      openUsage:
+        'Usage : open <mr-manager | light-assistent | lumivox | caa-downloader | lightos-portfolio | contact>',
       openContactOk: 'Fenêtre Contact Rapide & CV ouverte.',
       openProjectOk: 'Étude de cas ouverte pour',
       openNotFound: 'Aucun projet ou application correspondant.',
@@ -830,6 +897,30 @@ export const PRIMARY_LOCALES: Record<'ar' | 'de' | 'fr' | 'es', Translations> = 
             'Voix native, vision et facturation par paliers',
           ],
         },
+        'caa-downloader': {
+          tagline: 'Gestionnaire de Téléchargement Multi-Connexions & Moteur Média Multiplateforme',
+          summary:
+            'Gestionnaire desktop rapide en Python & PySide6 pour Windows, Linux et macOS—accélération HTTP/2 segmentée, moteur de thèmes 5×17 (85 combinaisons live + RTL), +1 200 sites médias, vérification hash/archives et extension navigateur.',
+          category: 'Desktop & Réseau',
+          status: 'v2.3 · Release',
+          problem:
+            'Les gestionnaires historiques sont limités à Windows avec des interfaces figées, gèrent mal HTTP/2 et les flux médias modernes, stockent les secrets en clair et manquent de pilotage live depuis le navigateur.',
+          solution:
+            'Moteur multiplateforme Python & Qt6 combinant téléchargements HTTP/2 multi-segments, montage paresseux de 5×17 skins (~22ms au démarrage, 67% de widgets en moins), extraction sur +1 200 sites avec découpe & SponsorBlock, chiffrement DPAPI et extension RPC.',
+          architectureSummary:
+            'Workers asynchrones HTTP/2 et médias adossés à SQLite WAL isolé par thread, coffre de secrets OS, arbres Qt6 paresseux et RPC local Native Messaging.',
+          architectureSteps: [
+            { step: '01', title: 'Moteur HTTP/2 Segmenté', detail: 'Téléchargements adaptatifs multi-connexions, sémaphores par hôte, backoff + jitter, fichiers .part atomiques et Snail Mode.' },
+            { step: '02', title: 'Moteur 5×17 Skins Paresseux', detail: 'Monte uniquement le skin Qt6 actif (-67% de widgets, import à ~22ms) sur 85 combinaisons live avec RTL.' },
+            { step: '03', title: 'Médias, Hash & Archives', detail: '+1 200 sites avec découpe vidéo & SponsorBlock, vérification SHA-256/512 auto et extraction protégée contre Zip-Slip.' },
+            { step: '04', title: 'Extension & Intégration OS', detail: 'Extension Chromium/Firefox avec capture par lot et mini-dashboard RPC, plus progression barre des tâches Windows 11.' },
+          ],
+          highlights: [
+            '5 skins structurels × 17 thèmes (85 combos) avec -67% de widgets et import ~22ms',
+            'Versions natives Windows, Linux & macOS avec coffre DPAPI et SQLite WAL',
+            'Moteur HTTP/2 segmenté, +1 200 sites médias, hash/extraction auto et extension live',
+          ],
+        },
         'lightos-portfolio': {
           tagline: 'OS Web Atmosphérique en Verre Dépoli',
           summary:
@@ -875,9 +966,9 @@ export const PRIMARY_LOCALES: Record<'ar' | 'de' | 'fr' | 'es', Translations> = 
       items: [
         {
           year: '2026',
-          role: 'Architecte Systèmes IA Indépendant',
-          org: 'Lumivox & Produits IA sur mesure',
-          summary: 'Création d’agents voix/mémoire multimodaux et d’interfaces web OS soignées.',
+          role: 'Architecte IA & Systèmes Indépendant',
+          org: 'Lumivox, CAA Downloader & Systèmes sur mesure',
+          summary: 'Création d’agents voix/mémoire multimodaux, d’applications desktop réseau HTTP/2 multiplateformes et d’interfaces web OS soignées.',
           tag: 'ACTUEL',
         },
         {
@@ -956,7 +1047,7 @@ export const PRIMARY_LOCALES: Record<'ar' | 'de' | 'fr' | 'es', Translations> = 
     },
     dock: {
       projectsLabel: 'Finder · Proyectos',
-      projectsSub: '4 sistemas destacados',
+      projectsSub: '5 sistemas destacados',
       terminalLabel: 'Terminal',
       terminalSub: 'consola interactiva flotante',
       skillsLabel: 'Habilidades',
@@ -1006,12 +1097,13 @@ export const PRIMARY_LOCALES: Record<'ar' | 'de' | 'fr' | 'es', Translations> = 
         'Enfoque  : Sistemas IA rápidos y limpios, pipelines multi-LLM, agentes serverless,\n           productos de voz/memoria y diseño glassmorphic.',
       projectsHeader: 'Sistemas destacados:',
       projectsTip:
-        'Consejo: Ejecuta "open mr-manager", "open light-assistent", "open lumivox" o "open lightos-portfolio".',
+        'Consejo: Ejecuta "open mr-manager", "open light-assistent", "open lumivox", "open caa-downloader" o "open lightos-portfolio".',
       contactTip: 'Consejo: Ejecuta "open contact" para abrir Contacto Rápido y CV.',
       themeCurrent: 'Tema actual',
       themeSwitched: 'Tema cambiado a',
       themeUnknown: 'Tema desconocido. Prueba: sunset, emerald o light.',
-      openUsage: 'Uso: open <mr-manager | light-assistent | lumivox | lightos-portfolio | contact>',
+      openUsage:
+        'Uso: open <mr-manager | light-assistent | lumivox | caa-downloader | lightos-portfolio | contact>',
       openContactOk: 'Ventana de Contacto Rápido y CV abierta.',
       openProjectOk: 'Caso de estudio abierto para',
       openNotFound: 'No se encontró ningún proyecto o app coincidente.',
@@ -1118,6 +1210,30 @@ export const PRIMARY_LOCALES: Record<'ar' | 'de' | 'fr' | 'es', Translations> = 
             'Voz nativa, visión y facturación por niveles',
           ],
         },
+        'caa-downloader': {
+          tagline: 'Gestor de Descargas Multiconexión y Motor Multimedia Multiplataforma',
+          summary:
+            'Rápido gestor de escritorio en Python y PySide6 para Windows, Linux y macOS—con aceleración HTTP/2 segmentada, motor de pieles 5×17 (85 combinaciones en vivo + RTL), +1.200 sitios multimedia, verificación hash/archivos y extensión de navegador.',
+          category: 'Escritorio y Red',
+          status: 'v2.3 · Lanzamiento',
+          problem:
+            'Los gestores clásicos están atados a interfaces antiguas de Windows, fallan ante HTTP/2 y plataformas de streaming modernas, guardan credenciales en texto plano y carecen de panel en vivo en el navegador.',
+          solution:
+            'Motor multiplataforma en Python y Qt6 con descargas HTTP/2 adaptativas, montaje perezoso de 5×17 pieles (~22ms de arranque frío, 67% menos widgets), soporte para +1.200 sitios con recorte y SponsorBlock, cifrado DPAPI y extensión RPC.',
+          architectureSummary:
+            'Workers asíncronos HTTP/2 y multimedia respaldados por SQLite WAL aislado por hilos, cifrado de secretos del SO, árboles Qt6 perezosos y RPC local Native Messaging.',
+          architectureSteps: [
+            { step: '01', title: 'Motor HTTP/2 Segmentado', detail: 'Descargas multiconexión adaptativas con semáforos por host, backoff + jitter, reserva atómica .part y Snail Mode.' },
+            { step: '02', title: 'Motor 5×17 Skins Perezoso', detail: 'Monta solo el árbol Qt6 activo (-67% de widgets e importación en ~22ms) con 85 combinaciones en vivo y RTL.' },
+            { step: '03', title: 'Multimedia, Hash y Archivos', detail: '+1.200 sitios con recorte de clips y SponsorBlock, verificación SHA-256/512 automática y extracción segura ante Zip-Slip.' },
+            { step: '04', title: 'Extensión e Integración SO', detail: 'Extensión Chromium/Firefox con captura por lotes y mini-panel RPC en vivo, más progreso en barra de tareas de Windows 11.' },
+          ],
+          highlights: [
+            '5 pieles estructurales × 17 temas (85 combos) con 67% menos widgets y arranque ~22ms',
+            'Versiones nativas para Windows, Linux y macOS con bóveda DPAPI y SQLite WAL',
+            'Motor HTTP/2 segmentado, +1.200 sitios multimedia, hash/extracción auto y extensión en vivo',
+          ],
+        },
         'lightos-portfolio': {
           tagline: 'OS Web Atmosférico de Cristal',
           summary:
@@ -1163,9 +1279,9 @@ export const PRIMARY_LOCALES: Record<'ar' | 'de' | 'fr' | 'es', Translations> = 
       items: [
         {
           year: '2026',
-          role: 'Arquitecto Independiente de Sistemas IA',
-          org: 'Lumivox y Productos IA a medida',
-          summary: 'Construcción de agentes multimodales con voz y memoria e interfaces Web OS.',
+          role: 'Arquitecto Independiente de IA y Sistemas',
+          org: 'Lumivox, CAA Downloader y Sistemas a medida',
+          summary: 'Construcción de agentes multimodales con voz y memoria, aplicaciones multiplataforma de red HTTP/2 e interfaces Web OS.',
           tag: 'ACTUAL',
         },
         {

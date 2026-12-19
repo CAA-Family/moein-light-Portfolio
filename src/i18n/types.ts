@@ -144,6 +144,7 @@ export interface Translations {
       'mr-manager': ProjectTranslation;
       'light-assistent': ProjectTranslation;
       lumivox: ProjectTranslation;
+      'caa-downloader': ProjectTranslation;
       'lightos-portfolio': ProjectTranslation;
     };
   };

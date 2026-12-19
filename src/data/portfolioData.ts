@@ -54,6 +54,7 @@ export type ProjectId =
   | 'mr-manager'
   | 'light-assistent'
   | 'lumivox'
+  | 'caa-downloader'
   | 'lightos-portfolio';
 
 export interface SourceTreeEntry {
@@ -141,6 +142,24 @@ export const PROJECTS: ProjectMeta[] = [
     bentoClass: 'lg:col-span-5',
   },
   {
+    id: 'caa-downloader',
+    name: 'CAA Downloader',
+    year: '2026',
+    tech: [
+      'Python',
+      'PySide6 (Qt6)',
+      'HTTP/2 Engine',
+      'FFmpeg',
+      'SQLite WAL',
+      'Browser Extension',
+    ],
+    demoUrl: 'https://github.com/CAA-Family/CAA-Downloader/releases',
+    isOpenSource: true,
+    githubUrl: 'https://github.com/CAA-Family/CAA-Downloader',
+    previewVariant: 'caa-downloader',
+    bentoClass: 'lg:col-span-7',
+  },
+  {
     id: 'lightos-portfolio',
     name: 'LightOS Portfolio',
     year: '2026',
@@ -149,7 +168,7 @@ export const PROJECTS: ProjectMeta[] = [
     isOpenSource: true,
     githubUrl: 'https://github.com/CAA-Family/moein-light-Portfolio',
     previewVariant: 'lightos-portfolio',
-    bentoClass: 'lg:col-span-7',
+    bentoClass: 'lg:col-span-12',
   },
 ];
 
@@ -191,6 +210,7 @@ export const SKILL_CATEGORIES: SkillCategoryMeta[] = [
       { name: 'Redis / Upstash', brandColor: '#DC382D' },
       { name: 'Telegram Bot API', brandColor: '#26A5E4' },
       { name: 'REST & Webhooks', brandColor: '#6366F1' },
+      { name: 'HTTP/2 & SQLite WAL', brandColor: '#0EA5E9' },
     ],
   },
   {
@@ -203,6 +223,8 @@ export const SKILL_CATEGORIES: SkillCategoryMeta[] = [
       { name: 'Framer Motion', brandColor: '#E11D48' },
       { name: 'Next.js', brandColor: '#E2E8F0' },
       { name: 'Vite', brandColor: '#BD34FE' },
+      { name: 'PySide6 / Qt6', brandColor: '#41CD52' },
+      { name: 'Browser Extensions', brandColor: '#38BDF8' },
     ],
   },
   {
@@ -214,6 +236,7 @@ export const SKILL_CATEGORIES: SkillCategoryMeta[] = [
       { name: 'Cloudflare Workers', brandColor: '#F38020' },
       { name: 'Git & GitHub Actions', brandColor: '#F05032' },
       { name: 'Linux & Nginx', brandColor: '#FCC624' },
+      { name: 'Cross-Platform Builds', brandColor: '#22C55E' },
       { name: 'Stripe Billing', brandColor: '#635BFF' },
     ],
   },
@@ -229,7 +252,7 @@ GitHub: ${SITE_CONFIG.socials.github}
 Location: ${SITE_CONFIG.location}
 
 SUMMARY
-AI Automation Developer specializing in fast, clean, production-grade AI systems: multi-LLM pipelines, autonomous content engines, serverless Python agents, multimodal voice & memory architectures, and atmospheric frosted-glass web interfaces.
+AI Automation Developer & Systems Architect specializing in fast, clean, production-grade software: multi-LLM pipelines, autonomous content engines, serverless Python agents, multimodal voice & memory architectures, cross-platform desktop/network engines, and atmospheric frosted-glass web interfaces.
 
 FEATURED PROJECTS
 1. Mr.Manager — AI Content Automation & Publishing Pipeline
@@ -244,7 +267,12 @@ FEATURED PROJECTS
    - Two-stage LLM pipeline, persistent vector long-term memory, neural TTS voice responses, vision understanding, and metered subscription tiers.
    - Stack: Python, TypeScript, Two-Stage LLM, Vector Memory, Neural TTS, Vision AI.
 
-4. LightOS Portfolio — Interactive Atmospheric Glass OS
+4. CAA Downloader (v2.3) — Cross-Platform Multi-Connection Download & Media Engine
+   - Segmented HTTP/2 download manager & +1,200-site media extractor for Windows, Linux, and macOS with a lazy-mounted 5×17 Skin Engine (85 live combos, 67% fewer widgets, ~22ms cold import, RTL), DPAPI secret vault, auto-checksum/archive extraction, and Native Messaging Browser Extension.
+   - Stack: Python, PySide6 (Qt6), HTTP/2 Engine, FFmpeg, SQLite WAL, Browser Extension.
+   - GitHub: https://github.com/CAA-Family/CAA-Downloader
+
+5. LightOS Portfolio — Interactive Atmospheric Glass OS
    - Lightweight web OS portfolio with velocity-based elastic difference cursor physics, parallax mesh gradients, 3 live themes, interactive terminal, draggable OS windows, and a 12-language i18n engine with RTL support.
    - Stack: React, TypeScript, Tailwind CSS, Framer Motion, i18n.
 `;

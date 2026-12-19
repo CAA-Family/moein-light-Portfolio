@@ -221,7 +221,7 @@ export function TerminalApp({ embedded = false, autoFocusInput = true }: Termina
           (p) =>
             p.id === arg ||
             p.name.toLowerCase() === arg ||
-            p.name.toLowerCase().replace(/[\s.]/g, '') === arg.replace(/[\s.]/g, '')
+            p.name.toLowerCase().replace(/[\s.-]/g, '') === arg.replace(/[\s.-]/g, '')
         );
         if (proj) {
           openProjectWindow(proj.id, proj.name);

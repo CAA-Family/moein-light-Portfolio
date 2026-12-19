@@ -23,7 +23,7 @@ export const TURKIC_CENTRAL_LOCALES: Record<'kk' | 'uz' | 'ky', Translations> = 
     },
     dock: {
       projectsLabel: 'Finder · Жобалар',
-      projectsSub: '4 таңдаулы жүйе',
+      projectsSub: '5 таңдаулы жүйе',
       terminalLabel: 'Терминал',
       terminalSub: 'интерактивті консоль',
       skillsLabel: 'Дағдылар',
@@ -73,12 +73,13 @@ export const TURKIC_CENTRAL_LOCALES: Record<'kk' | 'uz' | 'ky', Translations> = 
         'Бағыт    : Жылдам және таза ЖИ жүйелері, көп-LLM құбырлары, серверсіз агенттер және дауыс/жад өнімдері.',
       projectsHeader: 'Таңдаулы Жүйелер:',
       projectsTip:
-        'Кеңес: "open mr-manager", "open light-assistent", "open lumivox" немесе "open lightos-portfolio" теріңіз.',
+        'Кеңес: "open mr-manager", "open light-assistent", "open lumivox", "open caa-downloader" немесе "open lightos-portfolio" теріңіз.',
       contactTip: 'Кеңес: Жылдам байланыс пен түйіндеме үшін "open contact" теріңіз.',
       themeCurrent: 'Ағымдағы тақырып',
       themeSwitched: 'Тақырып ауыстырылды:',
       themeUnknown: 'Белгісіз тақырып. Таңдаңыз: sunset, emerald немесе light.',
-      openUsage: 'Қолдану: open <mr-manager | light-assistent | lumivox | lightos-portfolio | contact>',
+      openUsage:
+        'Қолдану: open <mr-manager | light-assistent | lumivox | caa-downloader | lightos-portfolio | contact>',
       openContactOk: 'Жылдам байланыс пен түйіндеме терезесі ашылды.',
       openProjectOk: 'Жоба талдауы ашылды:',
       openNotFound: 'Сәйкес жоба немесе қолданба табылмады.',
@@ -182,6 +183,30 @@ export const TURKIC_CENTRAL_LOCALES: Record<'kk' | 'uz' | 'ky', Translations> = 
             'Табиғи дауыс, бейне тану және жазылым деңгейлері',
           ],
         },
+        'caa-downloader': {
+          tagline: 'Кросс-платформалы Көп Ағынды Жүктеу және Медиа Қозғалтқышы',
+          summary:
+            'Windows, Linux және macOS үшін Python & PySide6 негізіндегі жылдам жүктеу менеджері—сегменттелген HTTP/2 үдетуі, 5×17 жанды Skin қозғалтқышы (85 комбинация + RTL), +1200 медиа сайты, авто-хэш/мұрағат және Браузер Кеңейтімі.',
+          category: 'Десктоп және Желі',
+          status: 'v2.3 · Релиз',
+          problem:
+            'Ескі жүктеу менеджерлері тек ескірген Windows интерфейсімен шектеледі, заманауи HTTP/2 мен стриминг сайттарында кідіреді, құпиясөздерді ашық сақтайды және браузермен тікелей басқарылмайды.',
+          solution:
+            'Адаптивті көп қосылымды HTTP/2 жүктеулері, жалқау жүктелетін 5×17 мұқаба (~22мс іске қосылу, 67% аз виджет), +1200 сайттан клип қию & SponsorBlock арқылы медиа алу, DPAPI қоймасы және жанды RPC Браузер Кеңейтімі.',
+          architectureSummary:
+            'Ағыннан оқшауланған SQLite WAL, ДК құпия шифрлауы, жалқау Qt6 ағаштары және жергілікті Native Messaging RPC негізіндегі модульді асинхронды HTTP/2 сәулеті.',
+          architectureSteps: [
+            { step: '01', title: 'Сегментті HTTP/2 Қозғалтқышы', detail: 'Хост семафорлары, ақылды қайталау, атомарлық .part резерві және Snail Mode бар көп ағынды жүктеу.' },
+            { step: '02', title: 'Жалқау 5×17 Skin Жүйесі', detail: 'Тек белсенді Qt6 ағашын құрып, виджеттерді 67%-ға және импортты ~22мс дейін қысқартады (85 комбинация + RTL).' },
+            { step: '03', title: 'Медиа, Хэш және Мұрағат', detail: '+1200 сайтта клип қию & SponsorBlock, автоматты SHA-256/512 тексеру және Zip-Slip қорғалған мұрағат ашу.' },
+            { step: '04', title: 'Браузер Кеңейтімі мен ДК', detail: 'Топтық ұстау және жанды RPC панелі бар Chromium/Firefox кеңейтімі мен Windows 11 тапсырмалар жолағы индикаторы.' },
+          ],
+          highlights: [
+            '5 құрылымдық мұқаба × 17 тақырып (85 комбинация), 67% аз виджет және ~22мс қосылу',
+            'Windows, Linux және macOS үшін төл релиздер, DPAPI сейфі және SQLite WAL',
+            'Сегментті HTTP/2 қозғалтқышы, +1200 медиа сайты, авто-хэш/мұрағат және Браузер Кеңейтімі',
+          ],
+        },
         'lightos-portfolio': {
           tagline: 'Интерактивті Атмосфералық Шыны OS',
           summary:
@@ -224,9 +249,9 @@ export const TURKIC_CENTRAL_LOCALES: Record<'kk' | 'uz' | 'ky', Translations> = 
       items: [
         {
           year: '2026',
-          role: 'Тәуелсіз ЖИ Жүйе Сәулетшісі',
-          org: 'Lumivox & Арнайы ЖИ Өнімдері',
-          summary: 'Дауыс пен жадқа ие мультимодальді агенттер және интерактивті Web OS жобалары.',
+          role: 'Тәуелсіз ЖИ және Жүйе Сәулетшісі',
+          org: 'Lumivox, CAA Downloader & Арнайы Жүйелер',
+          summary: 'Дауыс пен жадқа ие мультимодальді агенттер, кросс-платформалы HTTP/2 десктоп құралдары және интерактивті Web OS жобалары.',
           tag: 'ҚАЗІР',
         },
         {
@@ -305,7 +330,7 @@ export const TURKIC_CENTRAL_LOCALES: Record<'kk' | 'uz' | 'ky', Translations> = 
     },
     dock: {
       projectsLabel: 'Finder · Loyihalar',
-      projectsSub: '4 ta saralangan tizim',
+      projectsSub: '5 ta saralangan tizim',
       terminalLabel: 'Terminal',
       terminalSub: 'interaktiv konsol',
       skillsLabel: 'Koʻnikmalar',
@@ -355,12 +380,13 @@ export const TURKIC_CENTRAL_LOCALES: Record<'kk' | 'uz' | 'ky', Translations> = 
         'Fokus    : Tez va toza SI tizimlari, koʻp-LLM oqimlari, serversiz agentlar va ovoz/xotira mahsulotlari.',
       projectsHeader: 'Saralangan Tizimlar:',
       projectsTip:
-        'Maslahat: "open mr-manager", "open light-assistent", "open lumivox" yoki "open lightos-portfolio" yozing.',
+        'Maslahat: "open mr-manager", "open light-assistent", "open lumivox", "open caa-downloader" yoki "open lightos-portfolio" yozing.',
       contactTip: 'Maslahat: Tezkor aloqa va CV uchun "open contact" yozing.',
       themeCurrent: 'Joriy mavzu',
       themeSwitched: 'Mavzu oʻzgartirildi:',
       themeUnknown: 'Nomaʼlum mavzu. Sinab koʻring: sunset, emerald yoki light.',
-      openUsage: 'Foydalanish: open <mr-manager | light-assistent | lumivox | lightos-portfolio | contact>',
+      openUsage:
+        'Foydalanish: open <mr-manager | light-assistent | lumivox | caa-downloader | lightos-portfolio | contact>',
       openContactOk: 'Tezkor Aloqa va Rezyume oynasi ochildi.',
       openProjectOk: 'Loyiha tahlili ochildi:',
       openNotFound: 'Mos loyiha yoki ilova topilmadi.',
@@ -464,6 +490,30 @@ export const TURKIC_CENTRAL_LOCALES: Record<'kk' | 'uz' | 'ky', Translations> = 
             'Tabiiy ovoz, tasvir tushunish va obuna tizimi',
           ],
         },
+        'caa-downloader': {
+          tagline: 'Kross-Platformali Koʻp Ulanishli Yuklash va Media Dvigateli',
+          summary:
+            'Windows, Linux va macOS uchun Python & PySide6 asosidagi tezkor ish stoli yuklash menejeri—segmentlangan HTTP/2 tezlashtirish, 5×17 jonli Skin dvigateli (85 kombinatsiya + RTL), +1200 media sayti, avto-xesh/arxiv va Brauzer Kengaytmasi.',
+          category: 'Ish stoli va Tarmoq',
+          status: 'v2.3 · Reliz',
+          problem:
+            'Eski yuklash menejerlari faqat eski Windows interfeyslariga bogʻlangan, zamonaviy HTTP/2 va striming saytlarida oqsaydi, maxfiy kalitlarni ochiq matnda saqlaydi va jonli brauzer boshqaruviga ega emas.',
+          solution:
+            'Moslashuvchan koʻp ulanishli HTTP/2 oqimlari, dangasa yuklanuvchi 5×17 qobiq (~22ms ishga tushish, 67% kam vidjet), +1200 saytdan klip kesish & SponsorBlock bilan media olish, DPAPI ombori va jonli RPC Brauzer Kengaytmasi.',
+          architectureSummary:
+            'Oqimlardan ajratilgan SQLite WAL, OT maxfiy shifrlashi, dangasa Qt6 daraxtlari va tasdiqlangan Native Messaging RPC asosidagi modulli asinxron HTTP/2 arxitekturasi.',
+          architectureSteps: [
+            { step: '01', title: 'Segmentlangan HTTP/2 Dvigateli', detail: 'Domen semaforlari, eksponensial qayta urinish, atomik .part band qilish va Snail Mode bilan koʻp oqimli yuklash.' },
+            { step: '02', title: 'Dangasa 5×17 Skin Tizimi', detail: 'Faqat faol Qt6 daraxtini qurib, vidjetlarni 67% va sovuq yuklanishni ~22ms gacha qisqartiradi (85 kombinatsiya + RTL).' },
+            { step: '03', title: 'Media, Xesh va Arxiv', detail: '+1200 saytda klip kesish & SponsorBlock, avtomatik SHA-256/512 tekshiruvi va Zip-Slip himoyali arxiv ochish.' },
+            { step: '04', title: 'Brauzer Kengaytmasi va OT', detail: 'Ommaviy ushlash va jonli RPC mini-panelli Chromium/Firefox kengaytmasi hamda Windows 11 vazifalar paneli koʻrsatkichi.' },
+          ],
+          highlights: [
+            '5 tuzilmaviy qobiq × 17 mavzu (85 kombinatsiya), 67% kam vidjet va ~22ms tez yuklanish',
+            'Windows, Linux va macOS uchun mahalliy relizlar, DPAPI seyfi va SQLite WAL',
+            'Segmentlangan HTTP/2 dvigateli, +1200 media sayti, avto-xesh/arxiv va jonli Brauzer Kengaytmasi',
+          ],
+        },
         'lightos-portfolio': {
           tagline: 'Interaktiv Atmosferik Shisha OS',
           summary:
@@ -506,9 +556,9 @@ export const TURKIC_CENTRAL_LOCALES: Record<'kk' | 'uz' | 'ky', Translations> = 
       items: [
         {
           year: '2026',
-          role: 'Mustaqil SI Tizim Arxitektori',
-          org: 'Lumivox va Maxsus SI Mahsulotlari',
-          summary: 'Ovozli va xotirali multimodal agentlar hamda interaktiv Web OS loyihalari.',
+          role: 'Mustaqil SI va Tizim Arxitektori',
+          org: 'Lumivox, CAA Downloader va Maxsus Tizimlar',
+          summary: 'Ovozli va xotirali multimodal agentlar, kross-platformali HTTP/2 ish stoli dasturlari hamda interaktiv Web OS loyihalari.',
           tag: 'HOZIR',
         },
         {
@@ -587,7 +637,7 @@ export const TURKIC_CENTRAL_LOCALES: Record<'kk' | 'uz' | 'ky', Translations> = 
     },
     dock: {
       projectsLabel: 'Finder · Долбоорлор',
-      projectsSub: '4 тандалган систем',
+      projectsSub: '5 тандалган систем',
       terminalLabel: 'Терминал',
       terminalSub: 'интерактивдүү консоль',
       skillsLabel: 'Көндүмдөр',
@@ -637,12 +687,13 @@ export const TURKIC_CENTRAL_LOCALES: Record<'kk' | 'uz' | 'ky', Translations> = 
         'Багыт    : Тез жана таза ЖИ системдери, көп-LLM агымдары, серверсиз агенттер жана үн/эс тутум өнүмдөрү.',
       projectsHeader: 'Тандалган Системдер:',
       projectsTip:
-        'Кеңеш: "open mr-manager", "open light-assistent", "open lumivox" же "open lightos-portfolio" жазыңыз.',
+        'Кеңеш: "open mr-manager", "open light-assistent", "open lumivox", "open caa-downloader" же "open lightos-portfolio" жазыңыз.',
       contactTip: 'Кеңеш: Тез байланыш жана резюме үчүн "open contact" жазыңыз.',
       themeCurrent: 'Учурдагы тема',
       themeSwitched: 'Тема өзгөртүлдү:',
       themeUnknown: 'Белгисиз тема. Тандаңыз: sunset, emerald же light.',
-      openUsage: 'Колдонуу: open <mr-manager | light-assistent | lumivox | lightos-portfolio | contact>',
+      openUsage:
+        'Колдонуу: open <mr-manager | light-assistent | lumivox | caa-downloader | lightos-portfolio | contact>',
       openContactOk: 'Тез байланыш жана резюме терезеси ачылды.',
       openProjectOk: 'Долбоор талдоосу ачылды:',
       openNotFound: 'Тиешелүү долбоор табылган жок.',
@@ -746,6 +797,30 @@ export const TURKIC_CENTRAL_LOCALES: Record<'kk' | 'uz' | 'ky', Translations> = 
             'Табигый үн, сүрөт түшүнүү жана жазылуу деңгээлдери',
           ],
         },
+        'caa-downloader': {
+          tagline: 'Кросс-Платформалуу Көп Байланыштуу Жүктөө жана Медиа Кыймылдаткычы',
+          summary:
+            'Windows, Linux жана macOS үчүн Python & PySide6 негизиндеги тез жүктөө менеджери—сегменттелген HTTP/2 ылдамдатуу, 5×17 жандуу Skin кыймылдаткычы (85 айкалыш + RTL), +1200 медиа сайты, авто-хэш/архив жана Браузер Кеңейтүүсү.',
+          category: 'Иш Такта жана Тармак',
+          status: 'v2.3 · Релиз',
+          problem:
+            'Эски жүктөө менеджерлери эскирген Windows интерфейси менен чектелип, заманбап HTTP/2 жана стриминг сайттарында аксайт, сырсөздөрдү ачык сактайт жана жандуу браузер башкаруусун бербейт.',
+          solution:
+            'Адаптивдүү көп байланыштуу HTTP/2 жүктөөлөрү, жалкоо жүктөлүүчү 5×17 кабык (~22мс старт, 67% аз виджет), +1200 сайттан клип кесүү & SponsorBlock менен медиа алуу, DPAPI сактагычы жана жандуу RPC Браузер Кеңейтүүсү.',
+          architectureSummary:
+            'Агымдан обочолонгон SQLite WAL, ОС сыр шифрлөөсү, жалкоо Qt6 дарактары жана жергиликтүү Native Messaging RPC негизиндеги модулдук асинхрондук HTTP/2 архитектурасы.',
+          architectureSteps: [
+            { step: '01', title: 'Сегменттүү HTTP/2 Кыймылдаткычы', detail: 'Хост семафорлору, акылдуу кайталоо, атомардык .part резерви жана Snail Mode менен көп агымдуу жүктөө.' },
+            { step: '02', title: 'Жалкоо 5×17 Skin Системи', detail: 'Активдүү Qt6 дарагын гана куруп, виджеттерди 67% жана импортту ~22мс чейин азайтат (85 айкалыш + RTL).' },
+            { step: '03', title: 'Медиа, Хэш жана Архив', detail: '+1200 сайтта клип кесүү & SponsorBlock, автоматтык SHA-256/512 текшерүү жана Zip-Slip корголгон архив ачуу.' },
+            { step: '04', title: 'Браузер Кеңейтүүсү жана ОС', detail: 'Топтук кармоо жана жандуу RPC панели бар Chromium/Firefox кеңейтүүсү менен Windows 11 тапшырма тилкесинин көрсөткүчү.' },
+          ],
+          highlights: [
+            '5 түзүмдүк кабык × 17 тема (85 айкалыш), 67% аз виджет жана ~22мс тез ачылуу',
+            'Windows, Linux жана macOS үчүн нукура релиздер, DPAPI сейфи жана SQLite WAL',
+            'Сегменттүү HTTP/2 кыймылдаткычы, +1200 медиа сайты, авто-хэш/архив жана Браузер Кеңейтүүсү',
+          ],
+        },
         'lightos-portfolio': {
           tagline: 'Интерактивдүү Атмосфералык Айнек OS',
           summary:
@@ -788,9 +863,9 @@ export const TURKIC_CENTRAL_LOCALES: Record<'kk' | 'uz' | 'ky', Translations> = 
       items: [
         {
           year: '2026',
-          role: 'Көз Карандысыз ЖИ Систем Архитектору',
-          org: 'Lumivox & Атайын ЖИ Өнүмдөрү',
-          summary: 'Үн жана эс тутумдуу мультимодалдуу агенттер жана интерактивдүү Web OS долбоорлору.',
+          role: 'Көз Карандысыз ЖИ жана Систем Архитектору',
+          org: 'Lumivox, CAA Downloader & Атайын Системдер',
+          summary: 'Үн жана эс тутумдуу мультимодалдуу агенттер, кросс-платформалуу HTTP/2 иш такта куралдары жана интерактивдүү Web OS долбоорлору.',
           tag: 'АЗЫР',
         },
         {

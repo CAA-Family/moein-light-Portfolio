@@ -4,7 +4,9 @@ import {
   Calendar,
   CheckCircle2,
   Cpu,
+  Download,
   Eye,
+  Film,
   Globe,
   Languages,
   MousePointer2,
@@ -18,9 +20,13 @@ import type { ProjectId } from '../../data/portfolioData';
 
 interface ProjectPreviewProps {
   variant: ProjectId;
+  fullHeight?: boolean;
 }
 
-export function ProjectPreview({ variant }: ProjectPreviewProps) {
+export function ProjectPreview({ variant, fullHeight = false }: ProjectPreviewProps) {
+  const sizeClass = fullHeight
+    ? 'h-48 sm:h-52 lg:h-full lg:min-h-[216px]'
+    : 'h-48 sm:h-52';
   if (variant === 'mr-manager') {
     return (
       <div
@@ -303,10 +309,121 @@ export function ProjectPreview({ variant }: ProjectPreviewProps) {
     );
   }
 
-  // LightOS Portfolio 4th Project Preview
+  if (variant === 'caa-downloader') {
+    return (
+      <div
+        dir="ltr"
+        className={`relative ${sizeClass} w-full overflow-hidden rounded-[16px] border p-4 backdrop-blur-xl`}
+        style={{
+          background: 'var(--preview-bg)',
+          borderColor: 'var(--glass-border)',
+        }}
+      >
+        <div
+          className="pointer-events-none absolute -top-10 end-6 h-44 w-44 rounded-full blur-3xl opacity-55 transition-colors duration-700"
+          style={{ background: 'var(--orb-3)' }}
+        />
+        <div
+          className="pointer-events-none absolute -bottom-10 start-6 h-40 w-40 rounded-full blur-3xl opacity-50 transition-colors duration-700"
+          style={{ background: 'var(--orb-1)' }}
+        />
+
+        <div className="relative z-10 flex h-full flex-col justify-between">
+          {/* Top App Title Bar */}
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#FF5F56]/90" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#FFBD2E]/90" />
+              <span className="h-2.5 w-2.5 rounded-full bg-[#27C93F]/90" />
+              <span
+                className="ms-1.5 font-mono text-[10px] font-semibold"
+                style={{ color: 'var(--text-primary)' }}
+              >
+                CAA · v2.3.0
+              </span>
+            </div>
+            <span className="inline-flex items-center gap-1 rounded-full border border-sky-400/40 bg-sky-400/15 px-2.5 py-0.5 font-mono text-[9px] font-semibold text-sky-300">
+              <Download className="h-2.5 w-2.5" />
+              WIN · LINUX · MAC
+            </span>
+          </div>
+
+          {/* Multi-Connection HTTP/2 Segmented Transfer Card */}
+          <div
+            className="my-1.5 rounded-xl border px-3 py-2 backdrop-blur-md space-y-1.5"
+            style={{
+              background: 'var(--glass-bg)',
+              borderColor: 'var(--glass-border)',
+            }}
+          >
+            <div className="flex items-center justify-between font-mono text-[10px]">
+              <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+                HTTP/2 · 16 Segments
+              </span>
+              <span className="font-semibold text-emerald-400">48.6 MB/s · 88%</span>
+            </div>
+            <div className="grid grid-cols-8 gap-1">
+              {[100, 100, 100, 100, 100, 100, 100, 45].map((fill, i) => (
+                <div
+                  key={i}
+                  className="h-1.5 overflow-hidden rounded-full"
+                  style={{ background: 'var(--glass-bg-subtle)' }}
+                >
+                  <div
+                    className="h-full rounded-full"
+                    style={{
+                      width: `${fill}%`,
+                      background:
+                        'linear-gradient(90deg, var(--accent), var(--accent-2))',
+                    }}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 3 Feature Tiles */}
+          <div className="grid grid-cols-3 gap-2">
+            {[
+              { icon: Palette, title: '5×17 Skins', meta: '85 combos', tint: 'var(--accent)' },
+              { icon: Film, title: '+1,200 Sites', meta: '4K · Trim', tint: 'var(--accent-2)' },
+              { icon: ShieldCheck, title: 'Ext + Hash', meta: 'RPC · SHA256', tint: 'var(--accent-3)' },
+            ].map((node) => {
+              const Icon = node.icon;
+              return (
+                <div
+                  key={node.title}
+                  className="rounded-xl border px-2.5 py-2 backdrop-blur-md"
+                  style={{
+                    background: 'var(--glass-bg-subtle)',
+                    borderColor: 'var(--glass-border)',
+                  }}
+                >
+                  <div className="flex items-center gap-1.5">
+                    <Icon className="h-3 w-3 shrink-0" style={{ color: node.tint }} />
+                    <p
+                      className="truncate font-mono text-[9.5px] font-semibold"
+                      style={{ color: 'var(--text-primary)' }}
+                    >
+                      {node.title}
+                    </p>
+                  </div>
+                  <p className="mt-0.5 truncate font-mono text-[8.5px]" style={{ color: 'var(--text-muted)' }}>
+                    {node.meta}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // LightOS Portfolio Project Preview
   return (
     <div
-      className="relative h-48 sm:h-52 w-full overflow-hidden rounded-[16px] border p-4 backdrop-blur-xl"
+      className={`relative ${sizeClass} w-full overflow-hidden rounded-[16px] border p-4 backdrop-blur-xl`}
       style={{
         background: 'var(--preview-bg)',
         borderColor: 'var(--glass-border)',

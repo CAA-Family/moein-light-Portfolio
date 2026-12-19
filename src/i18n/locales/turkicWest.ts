@@ -23,7 +23,7 @@ export const TURKIC_WEST_LOCALES: Record<'tr' | 'az' | 'az-IR' | 'tk', Translati
     },
     dock: {
       projectsLabel: 'Finder · Projeler',
-      projectsSub: '4 öne çıkan sistem',
+      projectsSub: '5 öne çıkan sistem',
       terminalLabel: 'Terminal',
       terminalSub: 'etkileşimli kabuk',
       skillsLabel: 'Yetenekler',
@@ -73,12 +73,13 @@ export const TURKIC_WEST_LOCALES: Record<'tr' | 'az' | 'az-IR' | 'tk', Translati
         'Odak     : Hızlı ve temiz YZ sistemleri, çoklu-LLM akışları, serverless ajanlar,\n           çok modlu ses/hafıza ürünleri ve buzlu cam arayüzler.',
       projectsHeader: 'Öne Çıkan Sistemler:',
       projectsTip:
-        'İpucu: "open mr-manager", "open light-assistent", "open lumivox" veya "open lightos-portfolio" yazın.',
+        'İpucu: "open mr-manager", "open light-assistent", "open lumivox", "open caa-downloader" veya "open lightos-portfolio" yazın.',
       contactTip: 'İpucu: Hızlı İletişim ve Özgeçmiş için "open contact" yazın.',
       themeCurrent: 'Mevcut tema',
       themeSwitched: 'Tema değiştirildi:',
       themeUnknown: 'Bilinmeyen tema. Deneyin: sunset, emerald veya light.',
-      openUsage: 'Kullanım: open <mr-manager | light-assistent | lumivox | lightos-portfolio | contact>',
+      openUsage:
+        'Kullanım: open <mr-manager | light-assistent | lumivox | caa-downloader | lightos-portfolio | contact>',
       openContactOk: 'Hızlı İletişim ve Özgeçmiş penceresi açıldı.',
       openProjectOk: 'Vaka analizi penceresi açıldı:',
       openNotFound: 'Eşleşen proje veya uygulama bulunamadı.',
@@ -185,6 +186,30 @@ export const TURKIC_WEST_LOCALES: Record<'tr' | 'az' | 'az-IR' | 'tk', Translati
             'Doğal ses, görüntü anlama ve abonelik katmanları',
           ],
         },
+        'caa-downloader': {
+          tagline: 'Çapraz Platform Çok Bağlantılı İndirme ve Medya Motoru',
+          summary:
+            'Windows, Linux ve macOS için Python & PySide6 tabanlı hızlı masaüstü indirme yöneticisi—parçalı HTTP/2 hızlandırma, 5×17 canlı Skin Motoru (85 kombinasyon + RTL), +1.200 medya sitesi, otomatik hash/arşiv araçları ve Tarayıcı Eklentisi.',
+          category: 'Masaüstü ve Ağ',
+          status: 'v2.3 · Yayında',
+          problem:
+            'Klasik indirme yöneticileri yalnızca eski Windows arayüzlerine sıkışmış durumda; modern HTTP/2 ve yayın platformlarında takılıyor, parolaları düz metin saklıyor ve canlı tarayıcı kontrolü sunmuyor.',
+          solution:
+            'Uyarlanabilir çok bağlantılı HTTP/2 aktarımları, tembel yüklenen 5×17 canlı arayüz (~22ms başlangıç, %67 daha az widget), +1.200 siteden klip kesme & SponsorBlock destekli medya çekimi, DPAPI kasa ve canlı RPC Tarayıcı Eklentisi.',
+          architectureSummary:
+            'İş parçacığı izoleli SQLite WAL, işletim sistemi şifrelemesi, tembel yüklenen Qt6 kabuk ağaçları ve kimlik doğrulamalı yerel Native Messaging RPC üzerine kurulu modüler asenkron HTTP/2 mimarisi.',
+          architectureSteps: [
+            { step: '01', title: 'Parçalı HTTP/2 Motoru', detail: 'Alan adı bazlı semaforlar, üstel geri çekilme, atomik .part rezervasyonu ve Snail Mode ile çoklu bağlantı.' },
+            { step: '02', title: 'Tembel 5×17 Skin Motoru', detail: 'Yalnızca aktif Qt6 ağacını kurarak widget sayısını %67, soğuk açılışı ~22ms seviyesine indirir (85 kombinasyon + RTL).' },
+            { step: '03', title: 'Medya, Hash ve Arşiv', detail: '+1.200 sitede klip kesme & SponsorBlock, otomatik SHA-256/512 doğrulama ve Zip-Slip korumalı arşiv açma.' },
+            { step: '04', title: 'Tarayıcı Eklentisi ve OS', detail: 'Toplu yakalama ve canlı RPC mini panelli Chromium/Firefox eklentisi, Windows 11 görev çubuğu ilerlemesi ve bildirimler.' },
+          ],
+          highlights: [
+            '5 yapısal görünüm × 17 tema (85 canlı kombinasyon), %67 daha az widget ve ~22ms açılış',
+            'Windows, Linux ve macOS için yerel sürümler, DPAPI şifreli kasa ve SQLite WAL',
+            'Parçalı HTTP/2 motoru, +1.200 medya sitesi, otomatik hash/arşiv ve canlı Tarayıcı Eklentisi',
+          ],
+        },
         'lightos-portfolio': {
           tagline: 'Etkileşimli Atmosferik Cam OS',
           summary:
@@ -230,9 +255,9 @@ export const TURKIC_WEST_LOCALES: Record<'tr' | 'az' | 'az-IR' | 'tk', Translati
       items: [
         {
           year: '2026',
-          role: 'Bağımsız YZ Sistem Mimarı',
-          org: 'Lumivox & Özel YZ Ürünleri',
-          summary: 'Ses ve hafıza destekli çok modlu ajanlar ve atmosferik etkileşimli web OS deneyimleri geliştirme.',
+          role: 'Bağımsız YZ ve Sistem Mimarı',
+          org: 'Lumivox, CAA Downloader & Özel Sistemler',
+          summary: 'Ses ve hafıza destekli çok modlu ajanlar, çapraz platform HTTP/2 masaüstü yazılımları ve etkileşimli web OS deneyimleri.',
           tag: 'GÜNCEL',
         },
         {
@@ -311,7 +336,7 @@ export const TURKIC_WEST_LOCALES: Record<'tr' | 'az' | 'az-IR' | 'tk', Translati
     },
     dock: {
       projectsLabel: 'Finder · Layihələr',
-      projectsSub: '4 seçilmiş sistem',
+      projectsSub: '5 seçilmiş sistem',
       terminalLabel: 'Terminal',
       terminalSub: 'interaktiv konsol',
       skillsLabel: 'Bacarıqlar',
@@ -361,12 +386,13 @@ export const TURKIC_WEST_LOCALES: Record<'tr' | 'az' | 'az-IR' | 'tk', Translati
         'Fokus    : Sürətli və təmiz Sİ sistemləri, çox-LLM axınları, serversiz agentlər,\n           multimodal səs/yaddaş məhsulları və buzlu şüşə interfeyslər.',
       projectsHeader: 'Seçilmiş Sistemlər:',
       projectsTip:
-        'Məsləhət: "open mr-manager", "open light-assistent", "open lumivox" və ya "open lightos-portfolio" yazın.',
+        'Məsləhət: "open mr-manager", "open light-assistent", "open lumivox", "open caa-downloader" və ya "open lightos-portfolio" yazın.',
       contactTip: 'Məsləhət: Sürətli Əlaqə və CV üçün "open contact" yazın.',
       themeCurrent: 'Cari tema',
       themeSwitched: 'Tema dəyişdirildi:',
       themeUnknown: 'Naməlum tema. Sınayın: sunset, emerald və ya light.',
-      openUsage: 'İstifadə: open <mr-manager | light-assistent | lumivox | lightos-portfolio | contact>',
+      openUsage:
+        'İstifadə: open <mr-manager | light-assistent | lumivox | caa-downloader | lightos-portfolio | contact>',
       openContactOk: 'Sürətli Əlaqə və CV pəncərəsi açıldı.',
       openProjectOk: 'Layihə təhlili açıldı:',
       openNotFound: 'Uyğun layihə və ya tətbiq tapılmadı.',
@@ -473,6 +499,30 @@ export const TURKIC_WEST_LOCALES: Record<'tr' | 'az' | 'az-IR' | 'tk', Translati
             'Doğma səs, görüntü anlama və abunə sistemi',
           ],
         },
+        'caa-downloader': {
+          tagline: 'Çarpaz-Platformalı Çoxbağlantılı Yükləmə və Media Mühərriki',
+          summary:
+            'Windows, Linux və macOS üçün Python & PySide6 əsaslı sürətli masaüstü yükləmə meneceri—seqmentli HTTP/2 sürətləndirmə, 5×17 canlı Skin Mühərriki (85 kombinasiya + RTL), +1.200 media saytı, avtomatik hash/arxiv və Brauzer Qoşması.',
+          category: 'Masaüstü və Şəbəkə',
+          status: 'v2.3 · Buraxılış',
+          problem:
+            'Köhnə yükləmə menecerləri yalnız köhnəlmiş Windows interfeyslərinə bağlıdır, müasir HTTP/2 və media platformalarında ilişir, parolları açıq mətnlə saxlayır və canlı brauzer idarəetməsinə malik deyil.',
+          solution:
+            'Adaptiv çoxbağlantılı HTTP/2 yükləmələri, tənbəl yüklənən 5×17 canlı görünüş (~22ms başlanğıc, 67% daha az vidcet), +1.200 saytdan klip kəsmə & SponsorBlock ilə media endirmə, DPAPI seyfi və canlı RPC Brauzer Qoşması.',
+          architectureSummary:
+            'Axın-izolyasiyalı SQLite WAL, ƏS sirr şifrələməsi, tənbəl Qt6 ağacları və təsdiqlənmiş yerli Native Messaging RPC üzərində qurulmuş modul asinxron HTTP/2 arxitekturası.',
+          architectureSteps: [
+            { step: '01', title: 'Seqmentli HTTP/2 Mühərriki', detail: ' Domen semaforları, eksponensial gözləmə, atomik .part rezervasiyası və Snail Mode ilə çoxbağlantılı ötürmə.' },
+            { step: '02', title: 'Tənbəl 5×17 Skin Mühərriki', detail: 'Yalnız aktiv Qt6 ağacını quraraq vidcetləri 67%, soyuq açılışı ~22ms səviyyəsinə endirir (85 kombinasiya + RTL).' },
+            { step: '03', title: 'Media, Hash və Arxiv', detail: '+1.200 saytda klip kəsmə & SponsorBlock, avtomatik SHA-256/512 yoxlaması və Zip-Slip qorumalı arxiv açma.' },
+            { step: '04', title: 'Brauzer Qoşması və ƏS', detail: 'Toplu tutma və canlı RPC mini-panelli Chromium/Firefox qoşması, Windows 11 tapşırıq paneli irəliləyişi və bildirişlər.' },
+          ],
+          highlights: [
+            '5 struktural görünüş × 17 tema (85 canlı kombinasiya), 67% daha az vidcet və ~22ms açılış',
+            'Windows, Linux və macOS üçün doğma buraxılışlar, DPAPI seyfi və SQLite WAL',
+            'Seqmentli HTTP/2 mühərriki, +1.200 media saytı, avtomatik hash/arxiv və canlı Brauzer Qoşması',
+          ],
+        },
         'lightos-portfolio': {
           tagline: 'İnteraktiv Atmosferik Şüşə OS',
           summary:
@@ -518,9 +568,9 @@ export const TURKIC_WEST_LOCALES: Record<'tr' | 'az' | 'az-IR' | 'tk', Translati
       items: [
         {
           year: '2026',
-          role: 'Müstəqil Sİ Sistem Memarı',
-          org: 'Lumivox & Xüsusi Sİ Məhsulları',
-          summary: 'Səsli və yaddaşlı multimodal agentlər və atmosferik interaktiv Veb OS layihələri.',
+          role: 'Müstəqil Sİ və Sistem Memarı',
+          org: 'Lumivox, CAA Downloader & Xüsusi Sistemlər',
+          summary: 'Səsli və yaddaşlı multimodal agentlər, çarpaz-platformalı HTTP/2 masaüstü alətləri və interaktiv Veb OS layihələri.',
           tag: 'CARİ',
         },
         {
@@ -599,7 +649,7 @@ export const TURKIC_WEST_LOCALES: Record<'tr' | 'az' | 'az-IR' | 'tk', Translati
     },
     dock: {
       projectsLabel: 'پروژه‌لر',
-      projectsSub: '۴ سئچیلمیش سیستم',
+      projectsSub: '۵ سئچیلمیش سیستم',
       terminalLabel: 'ترمینال',
       terminalSub: 'تفاعلی شل پنجره‌سی',
       skillsLabel: 'باجاریقلار',
@@ -649,12 +699,13 @@ export const TURKIC_WEST_LOCALES: Record<'tr' | 'az' | 'az-IR' | 'tk', Translati
         'فوکوس: سورعتلی و تمیز یاپای ذکا سیستملری، چوخ-LLM آخینلاری، سرورسیز آژانتلار و سس/حافظه محصوللاری.',
       projectsHeader: 'سئچیلمیش سیستملر:',
       projectsTip:
-        'ایپوجو: "open mr-manager"، "open light-assistent"، "open lumivox" و یا "open lightos-portfolio" یازین.',
+        'ایپوجو: "open mr-manager"، "open light-assistent"، "open lumivox"، "open caa-downloader" و یا "open lightos-portfolio" یازین.',
       contactTip: 'ایپوجو: تئز علاقه و رزومه اوچون "open contact" یازین.',
       themeCurrent: 'حاضیرکی تم',
       themeSwitched: 'تم دگیشدیریلدی:',
       themeUnknown: 'تانینمایان تم. سینیین: sunset، emerald و یا light.',
-      openUsage: 'ایشلتیم: open <mr-manager | light-assistent | lumivox | lightos-portfolio | contact>',
+      openUsage:
+        'ایشلتیم: open <mr-manager | light-assistent | lumivox | caa-downloader | lightos-portfolio | contact>',
       openContactOk: 'تئز علاقه و رزومه پنجره‌سی آچیلدی.',
       openProjectOk: 'پروژه تفصیلاتی آچیلدی:',
       openNotFound: 'اویغون پروژه و یا اویقولاما تاپیلمادی.',
@@ -761,6 +812,30 @@ export const TURKIC_WEST_LOCALES: Record<'tr' | 'az' | 'az-IR' | 'tk', Translati
             'طبیعی سس، گؤرمه آنلاما و آبونه سیستمی',
           ],
         },
+        'caa-downloader': {
+          tagline: 'چوخ‌پلاتفورملو چوخ‌باغلانتیلی دانلود و مدیا موتورو',
+          summary:
+            'Windows، Linux و macOS اوچون Python و PySide6 ایله قورولموش سورعتلی دانلود مدیری—پارچالی HTTP/2 سورعتلندیرمه، ۵×۱۷ جانلی اسکین موتورو (۸۵ ترکیب + RTL)، +۱۲۰۰ مدیا سایتی، اوتوماتیک هش/آرشیو و مرورگر افزونه‌سی.',
+          category: 'دسکتاپ و شبکه',
+          status: 'v2.3 · یاییندا',
+          problem:
+            'کؤهنه دانلود برنامه‌لری یالنیز قدیم Windows گؤرونوشونه باغلیدیر، مدرن HTTP/2 و استریم سایتلاریندا ایلیشیر، رمز و کوکی‌لری آچیق متن کیمی ساخلاییر و جانلی مرورگر پانلی وئرمیر.',
+          solution:
+            'چوخ‌باغلانتیلی HTTP/2 دانلودلاری، تنبل یوکلنن ۵×۱۷ جانلی اسکین (~22ms آچیلیش و ۶۷٪ آز ویجت)، +۱۲۰۰ سایتدان کلیپ کسمه و SponsorBlock ایله مدیا چکمک، DPAPI رمز خزینه‌سی و جانلی RPC مرورگر افزونه‌سی.',
+          architectureSummary:
+            'ایزوله SQLite WAL، سیستم رمزله‌مه‌سی، تنبل Qt6 اسکین آغاجلاری و تصدیقلی محلی Native Messaging RPC اوزرینده قورولموش آسنکرون HTTP/2 معمارلیغی.',
+          architectureSteps: [
+            { step: '01', title: 'پارچالی HTTP/2 موتورو', detail: 'دامنه سمافورلاری، عاغیللی تکرار جهد، آتومیک .part رزروی و Snail Mode ایله چوخ‌باغلانتیلی دانلود.' },
+            { step: '02', title: 'تنبل ۵×۱۷ اسکین موتورو', detail: 'یالنیز فعال Qt6 آغاجینی قوراراق ویجت‌لری ۶۷٪ و آچیلیشی ~22ms سویه‌سینه سالیر (۸۵ ترکیب + RTL).' },
+            { step: '03', title: 'مدیا، هش و آرشیو', detail: '+۱۲۰۰ سایتدا کلیپ کسمه و SponsorBlock، اوتوماتیک SHA-256/512 یوخلاماسی و Zip-Slip قورومالی آرشیو آچما.' },
+            { step: '04', title: 'مرورگر افزونه‌سی و سیستم', detail: 'توپلو لینک توتما و جانلی RPC مینی‌پانللی Chromium/Firefox افزونه‌سی و Windows 11 تسک‌بار ایره‌لیله‌ییشی.' },
+          ],
+          highlights: [
+            '۵ قورولوشلو اسکین × ۱۷ تم (۸۵ جانلی ترکیب)، ۶۷٪ آز ویجت و ~22ms سویوق آچیلیش',
+            'Windows، Linux و macOS اوچون اصلی یایینلار، DPAPI خزینه‌سی و SQLite WAL',
+            'پارچالی HTTP/2 موتورو، +۱۲۰۰ مدیا سایتی، اوتوماتیک هش/آرشیو و جانلی مرورگر افزونه‌سی',
+          ],
+        },
         'lightos-portfolio': {
           tagline: 'تفاعلی آتموسفریک شوشه وب سیستمی',
           summary:
@@ -806,9 +881,9 @@ export const TURKIC_WEST_LOCALES: Record<'tr' | 'az' | 'az-IR' | 'tk', Translati
       items: [
         {
           year: '2026',
-          role: 'موستقیل یاپای ذکا سیستم معماری',
-          org: 'Lumivox و اؤزل یاپای ذکا محصوللاری',
-          summary: 'سسلی و حافظه‌لی چوخ‌مودلو آژانتلار و آتموسفریک وب سیستم تجربه‌لری قورماق.',
+          role: 'موستقیل یاپای ذکا و سیستم معماری',
+          org: 'Lumivox، CAA Downloader و اؤزل سیستملر',
+          summary: 'سسلی و حافظه‌لی چوخ‌مودلو آژانتلار، چوخ‌پلاتفورملو HTTP/2 دسکتاپ آلت‌لری و آتموسفریک وب سیستم تجربه‌لری.',
           tag: 'ایندی',
         },
         {
@@ -887,7 +962,7 @@ export const TURKIC_WEST_LOCALES: Record<'tr' | 'az' | 'az-IR' | 'tk', Translati
     },
     dock: {
       projectsLabel: 'Finder · Taslamalar',
-      projectsSub: '4 saýlanan ulgam',
+      projectsSub: '5 saýlanan ulgam',
       terminalLabel: 'Terminal',
       terminalSub: 'interaktiw gabyk',
       skillsLabel: 'Başarnyklar',
@@ -937,12 +1012,13 @@ export const TURKIC_WEST_LOCALES: Record<'tr' | 'az' | 'az-IR' | 'tk', Translati
         'Üns      : Çalt we arassa EA ulgamlary, köp-LLM akymlary, serwersiz agentler we ses/ýat önümleri.',
       projectsHeader: 'Saýlanan Ulgamlar:',
       projectsTip:
-        'Maslahat: "open mr-manager", "open light-assistent", "open lumivox" ýa-da "open lightos-portfolio" ýazyň.',
+        'Maslahat: "open mr-manager", "open light-assistent", "open lumivox", "open caa-downloader" ýa-da "open lightos-portfolio" ýazyň.',
       contactTip: 'Maslahat: Çalt Habarlaşmak üçin "open contact" ýazyň.',
       themeCurrent: 'Häzirki tema',
       themeSwitched: 'Tema üýtgedildi:',
       themeUnknown: 'Näbelli tema. Synanyşyň: sunset, emerald ýa-da light.',
-      openUsage: 'Ulanyş: open <mr-manager | light-assistent | lumivox | lightos-portfolio | contact>',
+      openUsage:
+        'Ulanyş: open <mr-manager | light-assistent | lumivox | caa-downloader | lightos-portfolio | contact>',
       openContactOk: 'Çalt Habarlaşmak we Rezýume penjiresi açyldy.',
       openProjectOk: 'Taslama seljermesi açyldy:',
       openNotFound: 'Gabat gelýän taslama tapylmady.',
@@ -1046,6 +1122,30 @@ export const TURKIC_WEST_LOCALES: Record<'tr' | 'az' | 'az-IR' | 'tk', Translati
             'Tebigy ses, şekil düşünmek we abuna ulgamy',
           ],
         },
+        'caa-downloader': {
+          tagline: 'Köp Platformaly Köp Baglanyşykly Ýükleme we Media Motory',
+          summary:
+            'Windows, Linux we macOS üçin Python & PySide6 esasly çalt iş stoly ýükleme dolandyryjysy—bölekli HTTP/2 tizlendirme, 5×17 janly Skin Motory (85 utgaşma + RTL), +1200 media saýty, awtomatik heş/arhiw we Brauzer Goşundysy.',
+          category: 'Iş Stoly we Tor',
+          status: 'v2.3 · Neşir',
+          problem:
+            'Köne ýükleme programmalary diňe köne Windows interfeýslerine bagly bolup, häzirki HTTP/2 we media platformalarynda bökdeýär, parollary açyk tekstde saklaýar we janly brauzer dolandyryşyny bermeýär.',
+          solution:
+            'Köp baglanyşykly HTTP/2 geçirijisi, ýalta ýüklenýän 5×17 janly skin (~22ms başlangyç, 67% az widjet), +1200 saýtdan klip kesme & SponsorBlock bilen media almak, DPAPI goragy we janly RPC Brauzer Goşundysy.',
+          architectureSummary:
+            'Aýratyn sapakly SQLite WAL, ulgam şifrlemesi, ýalta Qt6 daragtlary we ýerli Native Messaging RPC bilen işleýän modully asinhron HTTP/2 binagärligi.',
+          architectureSteps: [
+            { step: '01', title: 'Bölekli HTTP/2 Motory', detail: 'Domen semaforlary, gaýtadan synanyşyk, atomik .part ätiýaçlandyrmasy we Snail Mode bilen köp baglanyşykly ýükleme.' },
+            { step: '02', title: 'Ýalta 5×17 Skin Motory', detail: 'Diňe işjeň Qt6 daragtyny gurup, widjetleri 67% we açylyşy ~22ms çenli azaldýar (85 utgaşma + RTL).' },
+            { step: '03', title: 'Media, Heş we Arhiw', detail: '+1200 saýtda klip kesme & SponsorBlock, awtomatik SHA-256/512 barlagy we Zip-Slip goragly arhiw açma.' },
+            { step: '04', title: 'Brauzer Goşundysy we OS', detail: 'Köpçülikleýin tutma we janly RPC panelli Chromium/Firefox goşundysy hem-de Windows 11 panel görkezijisi.' },
+          ],
+          highlights: [
+            '5 gurluş skin × 17 tema (85 janly utgaşma), 67% az widjet we ~22ms çalt açylyş',
+            'Windows, Linux we macOS üçin ýerli neşirler, DPAPI seýfi we SQLite WAL',
+            'Bölekli HTTP/2 motory, +1200 media saýty, awtomatik heş/arhiw we janly Brauzer Goşundysy',
+          ],
+        },
         'lightos-portfolio': {
           tagline: 'Interaktiw Atmosferik Aýna OS',
           summary:
@@ -1088,9 +1188,9 @@ export const TURKIC_WEST_LOCALES: Record<'tr' | 'az' | 'az-IR' | 'tk', Translati
       items: [
         {
           year: '2026',
-          role: 'Özbaşdak EA Ulgam Binagäri',
-          org: 'Lumivox we Ýörite EA Önümleri',
-          summary: 'Ses we ýatly köp modally agentler hem-de interaktiw Web OS tejribeleri.',
+          role: 'Özbaşdak EA we Ulgam Binagäri',
+          org: 'Lumivox, CAA Downloader we Ýörite Ulgamlar',
+          summary: 'Ses we ýatly köp modally agentler, köp platformaly HTTP/2 iş stoly gurallary hem-de interaktiw Web OS tejribeleri.',
           tag: 'HÄZIR',
         },
         {

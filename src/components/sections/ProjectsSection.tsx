@@ -43,10 +43,11 @@ export function ProjectsSection() {
         </p>
       </motion.div>
 
-      {/* Balanced 2x2 Staggered Asymmetric Bento Grid (7+5 / 5+7) */}
+      {/* Balanced Staggered Asymmetric Bento Grid (7+5 / 5+7 / 12) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
         {PROJECTS.map((project, idx) => {
           const localized = t.projects.items[project.id];
+          const isFullWidth = project.bentoClass.includes('lg:col-span-12');
           return (
             <motion.div
               key={project.id}
@@ -57,10 +58,27 @@ export function ProjectsSection() {
               className={project.bentoClass}
             >
               <GlassCard className="h-full p-5 sm:p-6 transition-transform duration-300 hover:-translate-y-0.5">
-                <div className="flex flex-col justify-between gap-5 h-full">
-                  <ProjectPreview variant={project.previewVariant} />
+                <div
+                  className={
+                    isFullWidth
+                      ? 'flex flex-col lg:grid lg:grid-cols-12 lg:items-stretch gap-5 lg:gap-6 h-full'
+                      : 'flex flex-col justify-between gap-5 h-full'
+                  }
+                >
+                  <div className={isFullWidth ? 'lg:col-span-5 flex' : undefined}>
+                    <ProjectPreview
+                      variant={project.previewVariant}
+                      fullHeight={isFullWidth}
+                    />
+                  </div>
 
-                  <div className="flex flex-1 flex-col justify-between gap-5">
+                  <div
+                    className={
+                      isFullWidth
+                        ? 'lg:col-span-7 flex flex-col justify-between gap-5'
+                        : 'flex flex-1 flex-col justify-between gap-5'
+                    }
+                  >
                     <div className="space-y-2.5">
                       <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
                         <span className="font-semibold" style={{ color: 'var(--accent)' }}>

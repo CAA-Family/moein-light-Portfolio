@@ -22,7 +22,7 @@ export const EN_TRANSLATIONS: Translations = {
   },
   dock: {
     projectsLabel: 'Finder · Projects',
-    projectsSub: '4 featured systems',
+    projectsSub: '5 featured systems',
     terminalLabel: 'Terminal',
     terminalSub: 'floating interactive shell',
     skillsLabel: 'Skills & Stack',
@@ -72,12 +72,13 @@ export const EN_TRANSLATIONS: Translations = {
       'Focus    : Fast, clean AI systems, multi-LLM pipelines, serverless agents,\n           multimodal voice/memory products, and frosted glass UIs.',
     projectsHeader: 'Featured Systems:',
     projectsTip:
-      'Tip: Run "open mr-manager", "open light-assistent", "open lumivox", or "open lightos-portfolio".',
+      'Tip: Run "open mr-manager", "open light-assistent", "open lumivox", "open caa-downloader", or "open lightos-portfolio".',
     contactTip: 'Tip: Run "open contact" to launch Quick Contact & Resume.',
     themeCurrent: 'Current theme',
     themeSwitched: 'Theme switched to',
     themeUnknown: 'Unknown theme. Try: sunset, emerald, or light.',
-    openUsage: 'Usage: open <mr-manager | light-assistent | lumivox | lightos-portfolio | contact>',
+    openUsage:
+      'Usage: open <mr-manager | light-assistent | lumivox | caa-downloader | lightos-portfolio | contact>',
     openContactOk: 'Launched Quick Contact & Resume window.',
     openProjectOk: 'Opened case study window for',
     openNotFound: 'No matching project or app found.',
@@ -87,7 +88,7 @@ export const EN_TRANSLATIONS: Translations = {
     kicker: '01 // Selected Systems',
     title: 'Featured Projects',
     subtitle:
-      'Production AI automation pipelines, serverless multi-LLM agents, multimodal voice systems, and this atmospheric web OS. Click Details to inspect architecture.',
+      'Production AI automation pipelines, serverless multi-LLM agents, multimodal voice systems, cross-platform desktop apps, and this atmospheric web OS. Click Details to inspect architecture.',
     demoBtn: 'Demo',
     githubBtn: 'GitHub',
     sourceBtn: 'Source',
@@ -232,6 +233,46 @@ export const EN_TRANSLATIONS: Translations = {
           'Native voice-in / TTS voice-out, vision reasoning, and tiered billing',
         ],
       },
+      'caa-downloader': {
+        tagline: 'Cross-Platform Multi-Connection Download & Media Engine',
+        summary:
+          'Fast Python & PySide6 desktop download manager for Windows, Linux, and macOS—featuring segmented HTTP/2 acceleration, a 5×17 live Skin Engine (85 combos + RTL), +1,200 media sites, auto-checksum/archive tools, and a Browser Extension.',
+        category: 'Desktop & Network',
+        status: 'v2.3 · Release',
+        problem:
+          'Legacy download managers lock users into dated Windows-only UIs, struggle with modern HTTP/2 multiplexing and streaming media platforms, store proxy/session secrets in plaintext, and lack live browser extension dashboards.',
+        solution:
+          'Engineered a cross-platform Python & Qt6 (PySide6) download engine with dynamic multi-connection HTTP/2 transfers, lazy-mounted 5×17 live skins (~22ms cold import, 67% fewer widgets), +1,200-site media extraction with clip trimming & SponsorBlock, OS-encrypted secrets, and a live RPC Browser Extension.',
+        architectureSummary:
+          'Modular async HTTP/2 and media worker pipeline backed by thread-isolated SQLite WAL persistence, OS secret encryption (DPAPI), lazy-mounted Qt6 skin trees, and authenticated localhost Native Messaging RPC.',
+        architectureSteps: [
+          {
+            step: '01',
+            title: 'Segmented HTTP/2 Engine',
+            detail: 'Adaptive multi-connection transfers with per-host semaphores, exponential backoff + jitter, atomic .part reservation, and Snail Mode.',
+          },
+          {
+            step: '02',
+            title: 'Lazy 5×17 Skin Engine',
+            detail: 'Mounts only the active skin’s Qt6 widget tree—cutting widgets by 67% and cold import to ~22ms across 85 live combos with RTL.',
+          },
+          {
+            step: '03',
+            title: 'Media, Checksum & Archives',
+            detail: 'Supports +1,200 sites with clip trimming & SponsorBlock, automatic SHA-256/512 verification, and Zip-Slip-safe archive extraction.',
+          },
+          {
+            step: '04',
+            title: 'Browser Extension & Native OS',
+            detail: 'Chromium/Firefox extension with batch capture & live popup RPC dashboard, plus Windows 11 Taskbar progress and interactive Toasts.',
+          },
+        ],
+        highlights: [
+          '5 structural skins × 17 themes (85 live combos) with 67% fewer UI widgets & ~22ms cold bootstrap',
+          'Cross-platform releases for Windows, Linux & macOS with DPAPI secret vault & SQLite WAL',
+          'Segmented HTTP/2 engine, +1,200 media sites, auto-hash/extract & live Browser Extension',
+        ],
+      },
       'lightos-portfolio': {
         tagline: 'Interactive Atmospheric Glass OS',
         summary:
@@ -294,10 +335,10 @@ export const EN_TRANSLATIONS: Translations = {
     items: [
       {
         year: '2026',
-        role: 'Independent AI Systems Architect',
-        org: 'Lumivox & Bespoke AI Products',
+        role: 'Independent AI & Systems Architect',
+        org: 'Lumivox, CAA Downloader & Bespoke Systems',
         summary:
-          'Building multimodal voice-and-memory AI agents, two-stage LLM orchestration engines, and atmospheric interactive web OS experiences.',
+          'Building multimodal voice-and-memory AI agents, cross-platform HTTP/2 desktop & browser tools, and atmospheric interactive web OS experiences.',
         tag: 'CURRENT',
       },
       {
